@@ -29,6 +29,9 @@ jobs:
       id: slug
       run: echo "sha8=$(echo ${GITHUB_SHA} | cut -c1-8)" >> $GITHUB_OUTPUT
 
+    - name: Test startup linking
+      run: sh tests/startup/run.sh
+
     - name: Compile Examples
       run: |
         cd src/samples && make -f Makefile.samples -j $(getconf _NPROCESSORS_ONLN)

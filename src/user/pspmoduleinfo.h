@@ -102,22 +102,31 @@ enum PspModuleInfoAttr
 /* Declare the name of the main thread */
 #define PSP_MAIN_THREAD_NAME(s) const char* sce_newlib_main_thread_name = (s)
 
-/* Disable newlib startup and provide a small exit() that runs _fini()
- * without linking the full newlib exit-handler machinery. */
+/* Disable newlib startup and provide a small, overridable exit().
+ * Custom startup code need not provide _fini or _exit unless it uses them.
+ * If exit is called without a termination hook, fail rather than return. */
 #ifdef __cplusplus
 #define PSP_DISABLE_NEWLIB() \
     extern "C" void __libcglue_init(int argc, char *argv[]) {} \
     extern "C" void __libcglue_deinit(void) {} \
-    extern "C" void _fini(void); \
-    extern "C" void _exit(int status) __attribute__((noreturn)); \
-    extern "C" __attribute__((noreturn)) void exit(int status) throw() { _fini(); _exit(status); }
+    extern "C" void _fini(void) __attribute__((weak, nothrow)); \
+    extern "C" void _exit(int status) __attribute__((weak, noreturn, nothrow)); \
+    extern "C" __attribute__((weak, noreturn)) void exit(int status) throw() { \
+        if (_fini) _fini(); \
+        if (_exit) _exit(status); \
+        __builtin_trap(); \
+    }
 #else
 #define PSP_DISABLE_NEWLIB() \
     void __libcglue_init(int argc, char *argv[]) {} \
     void __libcglue_deinit(void) {} \
-    extern void _fini(void); \
-    extern void _exit(int status) __attribute__((noreturn)); \
-    __attribute__((noreturn)) void exit(int status) { _fini(); _exit(status); }
+    extern void _fini(void) __attribute__((weak)); \
+    extern void _exit(int status) __attribute__((weak, noreturn)); \
+    __attribute__((weak, noreturn)) void exit(int status) { \
+        if (_fini) _fini(); \
+        if (_exit) _exit(status); \
+        __builtin_trap(); \
+    }
 #endif
 
 /* Disable using pipe suuport from POSIX functions. */
