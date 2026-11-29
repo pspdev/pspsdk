@@ -23,6 +23,15 @@ check_absent()
     fi
 }
 
+if [ "$#" -gt 0 ]; then
+    check_symbol "$1" T module_start
+    check_absent "$1" __call_exitprocs
+    if psp-nm --defined-only "$1" | grep -Eq ' [[:alpha:]] (_exit|_fini)$'; then
+        echo "Unexpected startup implementation in $1" >&2
+        exit 1
+    fi
+fi
+
 for mode in c cxx cxx-no-exceptions; do
     case "$mode" in
         c) compiler=psp-gcc; set -- -x c ;;

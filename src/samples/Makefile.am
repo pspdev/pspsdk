@@ -24,7 +24,7 @@ SAMPLES = \
 	gu/doublelist \
 	gu/cube \
 	gu/envmap \
-	gu/font
+	gu/font \
 	gu/integerdrawing \
 	gu/lights \
 	gu/lines \
@@ -61,6 +61,7 @@ SAMPLES = \
 	kernel/regenum \
 	kernel/systimer \
 	kernel/sysevent \
+	libcglue/custom_startup \
 	libcglue/light_elf \
 	mp3 \
 	ms/callback \
