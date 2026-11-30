@@ -90,6 +90,7 @@ SAMPLES = \
 	utility/msgdialog \
 	utility/systemparam \
 	utility/osk \
+	utility/screenshot \
 	me/basic \
 	wlan \
 	exceptions
