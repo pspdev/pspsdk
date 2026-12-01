@@ -11,10 +11,6 @@
 #ifndef __PSPUTILITY_SCREENSHOT_H__
 #define __PSPUTILITY_SCREENSHOT_H__
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 typedef enum
 {
     /** Prompts user to save the screenshot */
@@ -66,27 +62,75 @@ typedef struct SceUtilityScreenshotParam
     int unk_300;
     /** Game name that will be displayed on folder */
     char gameName[128];
-    /** Unknown. Pass 0 */
-    int unk_432; 
+    /** PARENTAL_LEVEL value written to PSCM.DAT */
+    int parentalLevel; 
     /** Unknown. Pass 0 */
     int unk_436; 
-    /** Leave empty */
-    char unk_440[64]; 
-    /** Unknown. Ignore */
-    int unk_504;
-    /** Unknown. Ignore */
-    int unk_508;
-    /** Leave empty */
-    char unk_512[64];
-    /** Unknown. Ignore */
-    int unk_576;
-    /** Unknown. Ignore */
-    int unk_580;
+    /** Path to folder icon, 72x40 */
+    char iconPath[64]; 
+    /** Length of path */
+    int iconPathLen;
+    /** Size of image file */
+    int iconSize;
+    /** Path to folder background image, 480x272 */
+    char picPath[64];
+    /** Length of path */
+    int picPathLen;
+    /** Size of image file */
+    int picSize;
     /** Unknown. Pass 1 */
     int unk_584; 
-    /** Unknown. */
-    char unk_588[340]; 
+
+    /** Everything past this point can be left empty, PROMPT and AUTO will still work */
+    /** Unknown. Pass 0xfa */
+    int unk_588; 
+    /** Unknown. Pass 100 */
+    int unk_592; 
+    /** Unknown. Pass 0xff5555e0 */
+    unsigned int unk_596; 
+    /** Unknown. Pass 5 */
+    int unk_600;
+    /** Unknown. Pass 1 */
+    int unk_604; 
+    /** Unknown. Pass 1 */
+    int unk_608; 
+    /** Unknown. Pass 0x14 */
+    int unk_612; 
+    /** Unknown. Pass 0x14 */
+    int unk_616; 
+    /** Unknown. Pass 0x14 */
+    int unk_620; 
+    /** Unknown. Pass 0x14 */
+    int unk_624; 
+    /** Unknown. Pass 0xf */
+    int unk_628; 
+    /** Unknown. Pass 0xf */
+    int unk_632; 
+    /** Unknown. Pass 0x14 */
+    int unk_636; 
+    /** Unknown. Pass 0x14 */
+    int unk_640; 
+    /** Unknown. Pass 0xffffffff */
+    unsigned int unk_644; 
+    /** Unknown. Pass 1 */
+    int unk_648; 
+    /** Unknown. Pass 0x8080803f */
+    unsigned int unk_652; 
+    /** Unknown. Pass 2 */
+    int unk_656; 
+    /** Unknown. Pass 3 */
+    int unk_660; 
+    /** Unknown. Pass 2 */
+    int unk_664; 
+    /* Looks like another path */
+    char unkPath[256]; 
+    /** unkPath length */
+    int unkPathLen;
 } SceUtilityScreenshotParam;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * Init the Screenshot Utility Dialog

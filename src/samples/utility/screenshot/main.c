@@ -157,7 +157,7 @@ void takeScreenshot() {
 	strcpy(dialog.filename, "Sample Title");
 	dialog.autoIncrement = 1;
 	strcpy(dialog.gameName, "Screenshot Utility Sample");
-	dialog.unk_432 = 0;
+	dialog.parentalLevel = 0;
 	dialog.unk_436 = 0;
 	dialog.unk_584 = 1;
 
