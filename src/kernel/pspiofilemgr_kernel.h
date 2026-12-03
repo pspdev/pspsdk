@@ -67,6 +67,25 @@ typedef struct PspIoDrvFileArg
 	SceIoCwd *cwd;
 	/** The current file position offset. */
 	s64 file_pos;
+} PspIoDrvFileArg;
+
+/** Structure passed to the file functions of the io driver system */
+typedef struct PspIoDrvFileArgInternal
+{
+	/** The file flags. Bit or'ed `PSP_O_*` flags */
+	u32 flags;
+	/** The file system number, e.g. if a file is opened as host5:/myfile.txt this field will be 5 */
+	u32 fs_num;
+	/** A pointer to the driver entry data */
+	PspIoDrvArg *drv;
+	/** The device attributes */
+	u32 dev_attr;
+	/** Pointer to a user defined argument, this is preserved on a per file basis */
+	void *arg;
+	/** Current work directory data */
+	SceIoCwd *cwd;
+	/** The current file position offset. */
+	s64 file_pos;
 	/** he thread UID of owner (?). */
 	SceUID thread_id;
 	u32 unk;
@@ -110,7 +129,7 @@ typedef struct PspIoDrvFileArg
 	char *new_path;
 	/// The return address.
 	SceSize return_addr;
-} PspIoDrvFileArg;
+} PspIoDrvFileArgInternal;
 
 /** Structure to maintain the file driver pointers */
 typedef struct PspIoDrvFuncs
