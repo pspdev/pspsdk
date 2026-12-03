@@ -102,10 +102,32 @@ enum PspModuleInfoAttr
 /* Declare the name of the main thread */
 #define PSP_MAIN_THREAD_NAME(s) const char* sce_newlib_main_thread_name = (s)
 
-/* Disable the use of newlib, getting a minimal binary. */
+/* Disable newlib startup and provide a small, overridable exit().
+ * Custom startup code need not provide _fini or _exit unless it uses them.
+ * If exit is called without a termination hook, fail rather than return. */
+#ifdef __cplusplus
 #define PSP_DISABLE_NEWLIB() \
-	void __libcglue_init(int argc, char *argv[]) {} \
-	void __libcglue_deinit() {}
+    extern "C" void __libcglue_init(int argc, char *argv[]) {} \
+    extern "C" void __libcglue_deinit(void) {} \
+    extern "C" void _fini(void) __attribute__((weak, nothrow)); \
+    extern "C" void _exit(int status) __attribute__((weak, noreturn, nothrow)); \
+    extern "C" __attribute__((weak, noreturn)) void exit(int status) throw() { \
+        if (_fini) _fini(); \
+        if (_exit) _exit(status); \
+        __builtin_trap(); \
+    }
+#else
+#define PSP_DISABLE_NEWLIB() \
+    void __libcglue_init(int argc, char *argv[]) {} \
+    void __libcglue_deinit(void) {} \
+    extern void _fini(void) __attribute__((weak)); \
+    extern void _exit(int status) __attribute__((weak, noreturn)); \
+    __attribute__((weak, noreturn)) void exit(int status) { \
+        if (_fini) _fini(); \
+        if (_exit) _exit(status); \
+        __builtin_trap(); \
+    }
+#endif
 
 /* Disable using pipe suuport from POSIX functions. */
 #define PSP_DISABLE_NEWLIB_PIPE_SUPPORT() \
@@ -138,8 +160,17 @@ enum PspModuleInfoAttr
 #define PSP_DISABLE_NEWLIB_CWD_SUPPORT() \
 	void __init_cwd(char *argv_0) {}
 
-/* Disable the auto start of pthread on init for reducing binary size if not used. */
+/* Disable automatic pthread startup and shutdown for smaller binaries. */
+#ifdef __cplusplus
 #define PSP_DISABLE_AUTOSTART_PTHREAD() \
-	void __libpthreadglue_init() {}
+    extern "C" void __libpthreadglue_init(void) {} \
+    extern "C" void __libpthreadglue_deinit(void) {} \
+    extern "C" void __libpthreadglue_abort(void) {}
+#else
+#define PSP_DISABLE_AUTOSTART_PTHREAD() \
+    void __libpthreadglue_init(void) {} \
+    void __libpthreadglue_deinit(void) {} \
+    void __libpthreadglue_abort(void) {}
+#endif
 
 #endif /* PSPMODULEINFO_H */
