@@ -118,6 +118,17 @@ u8 sceSysconGetUsbPowerCtrl(void);
  */
 int sceSysconWriteScratchPad(u32 dest_addr, const void *src, int size);
 
+/**
+ * Reads data from scratchpad.
+ *
+ * @param src_addr The address of the scratchpad memory.
+ * @param[out] dst The data buffer to received the contents of scratchpad.
+ * @param size The size of the `dst`.
+ *
+ * @return `0` if success, `< 0` otherwise.
+ */
+int sceSysconReadScratchPad(u32 src_addr, void *dst, int size);
+
 /**@}*/
 
 #ifdef __cplusplus
