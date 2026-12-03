@@ -52,7 +52,7 @@ int sceSysconCtrlLED(int SceLED, int state);
  * Control the remote control power.
  *
  * @param power - 1 is on, 0 is off.
- * 
+ *
  * @return < 0 on error.
  */
 int sceSysconCtrlHRPower(int power);
@@ -107,6 +107,16 @@ int sceSysconCtrlUsbPower(u8 power);
  */
 u8 sceSysconGetUsbPowerCtrl(void);
 
+/**
+ * Write data to scratchpad.
+ *
+ * @param dest_addr The address of the scratchpad memory.
+ * @param[in] src The data source to write to scratchpad.
+ * @param size The size of the `src`.
+ *
+ * @return `0` if success, `< 0` otherwise.
+ */
+int sceSysconWriteScratchPad(u32 dest_addr, const void *src, int size);
 
 /**@}*/
 
