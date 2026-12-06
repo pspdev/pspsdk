@@ -65,6 +65,7 @@ SAMPLES = \
 	libcglue/custom_startup \
 	libcglue/errno \
 	libcglue/light_elf \
+	libcglue/select \
 	mp3 \
 	ms/callback \
 	nand/dumpipl \
