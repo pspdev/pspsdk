@@ -15,6 +15,7 @@
 
 #include <stdio.h>
 #include <errno.h>
+#include <limits.h>
 #include <malloc.h>
 #include <stdarg.h>
 #include <string.h>
@@ -533,10 +534,23 @@ off_t _lseek(int fd, off_t offset, int whence)
 
 	switch(__descriptormap[fd]->type)
 	{
-		case __DESCRIPTOR_TYPE_FILE:
+		case __DESCRIPTOR_TYPE_FILE: {
 			/* We don't have to do anything with the whence argument because SEEK_* == PSP_SEEK_*. */
-			return (off_t) __set_errno(sceIoLseek(__descriptormap[fd]->descriptor, offset, whence));
-			break;
+			SceOff result = sceIoLseek(__descriptormap[fd]->descriptor, offset, whence);
+			if (result < 0) {
+				if (result < INT_MIN) {
+					errno = EIO;
+					return -1;
+				}
+				return (off_t)__set_errno((int)result);
+			}
+			/* Do not interpret a successful 64-bit file position as an error. */
+			if ((off_t)result != result) {
+				errno = EOVERFLOW;
+				return -1;
+			}
+			return (off_t)result;
+		}
 		case __DESCRIPTOR_TYPE_FOLDER:
 			return _lseekDir(fd, offset, whence);
 			break;
