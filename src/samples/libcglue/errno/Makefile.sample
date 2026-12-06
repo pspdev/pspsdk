@@ -1,0 +1,11 @@
+TARGET = errno_regression
+OBJS = main.o
+
+CFLAGS = -O2 -Wall -Werror
+LDFLAGS = -Wl,--wrap=sceIoOpen,--wrap=sceIoClose,--wrap=sceIoLseek
+
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = libcglue errno regression
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak

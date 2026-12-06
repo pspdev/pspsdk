@@ -17,10 +17,16 @@
 #ifdef F___set_errno
 int __set_errno(int code)
 {
-	if ((code & 0x80010000) == 0x80010000) {
+	if (code >= 0)
+		return code;
+
+	/* Only the 0x8001 facility encodes a POSIX errno. */
+	if (((unsigned int)code & 0xFFFF0000u) == 0x80010000u && (code & 0xFFFF)) {
 		errno = code & 0xFFFF;
-		return -1;
+	} else {
+		/* Use a generic I/O error for unmapped firmware errors. */
+		errno = EIO;
 	}
-	return code;
+	return -1;
 }
 #endif
