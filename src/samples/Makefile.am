@@ -63,6 +63,7 @@ SAMPLES = \
 	kernel/systimer \
 	kernel/sysevent \
 	libcglue/custom_startup \
+	libcglue/directory \
 	libcglue/errno \
 	libcglue/light_elf \
 	mp3 \

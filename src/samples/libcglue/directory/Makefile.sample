@@ -1,0 +1,11 @@
+TARGET = directory_regression
+OBJS = main.o
+
+CFLAGS = -O2 -Wall -Werror
+LDFLAGS = -Wl,--wrap=sceIoDopen,--wrap=sceIoDread,--wrap=sceIoDclose
+
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = libcglue directory regression
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak

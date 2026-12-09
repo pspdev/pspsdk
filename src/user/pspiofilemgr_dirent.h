@@ -20,6 +20,12 @@
 
 #include <pspiofilemgr_stat.h>
 
+/** FAT private directory information for compiled SDK versions >= 3.08.
+ * Set size to sizeof(SceIoFatDirentPrivate) before passing it to sceIoDread.
+ * When the compiled SDK version is unset or <= 3.07, firmware instead
+ * writes the short name at offset 0 and the long name at offset 13,
+ * without a size field. Do not interpret that layout using this type.
+ */
 typedef struct SceIoFatDirentPrivate {
 	SceSize size;
 	char s_name[13];
@@ -33,7 +39,7 @@ typedef struct SceIoDirent {
 	SceIoStat 	                 d_stat;
 	/** File name. */
 	char 		                 d_name[256];
-	/** Device-specific data. */
+	/** Optional device-specific output buffer. Set to NULL if not needed. */
 	SceIoFatDirentPrivate*       d_private;
 	int 		                 dummy;
 } SceIoDirent;

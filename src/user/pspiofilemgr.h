@@ -271,7 +271,9 @@ SceUID sceIoDopen(const char *dirname);
   * Reads an entry from an opened file descriptor.
   *
   * @param fd - Already opened file descriptor (using sceIoDopen)
-  * @param dir - Pointer to an io_dirent_t structure to hold the file information
+  * @param dir - Pointer to a SceIoDirent structure to hold the file information.
+  *        Initialize it to zero before each read, and set d_private only
+  *        when supplying a valid device-specific output buffer.
   *
   * @return Read status
   * -   0 - No more directory entries left

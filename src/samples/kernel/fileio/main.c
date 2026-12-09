@@ -177,10 +177,11 @@ void dump_filesystem(const char *root, const char *write_loc)
 	dfd = sceIoDopen(root);
 	if(dfd > 0)
 	{
-		SceIoDirent dir;
-
-		while(sceIoDread(dfd, &dir) > 0)
+		for (;;)
 		{
+			SceIoDirent dir = {0};
+			if (sceIoDread(dfd, &dir) <= 0)
+				break;
 			if(dir.d_stat.st_attr & FIO_SO_IFDIR)
 			{
 				if(dir.d_name[0] != '.')
