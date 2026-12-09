@@ -8,6 +8,10 @@ bin2o_SOURCES = bin2o.c
 pack_pbp_SOURCES = pack-pbp.c
 unpack_pbp_SOURCES = unpack-pbp.c
 
+check_PROGRAMS = test-unpack-pbp
+TESTS = $(check_PROGRAMS)
+test_unpack_pbp_SOURCES = test-unpack-pbp.c
+
 mksfo_SOURCES = mksfo.c
 
 mksfoex_SOURCES = mksfoex.c
