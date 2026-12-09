@@ -16,6 +16,7 @@
 #include <unistd.h>
 #include <assert.h>
 #include <ctype.h>
+#include <limits.h>
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -42,6 +43,7 @@
 static const char *g_outfile;
 static const char *g_infile;
 static unsigned char *g_elfdata = NULL;
+static size_t g_elfsize;
 static struct ElfHeader g_elfhead = {0};
 static struct ElfSection *g_elfsections = NULL;
 static struct ElfSection *g_modinfo = NULL;
@@ -117,7 +119,7 @@ void print_help(void)
 unsigned char *load_file(const char *file)
 {
 	FILE *fp;
-	unsigned int size;
+	long size;
 	unsigned char *data = NULL;
 
 	do
@@ -125,11 +127,9 @@ unsigned char *load_file(const char *file)
 		fp = fopen(file, "rb");
 		if(fp != NULL)
 		{
-			(void) fseek(fp, 0, SEEK_END);
-			size = ftell(fp);
-			rewind(fp);
-
-			if(size < sizeof(Elf32_Ehdr))
+			if(fseek(fp, 0, SEEK_END) != 0 ||
+					(size = ftell(fp)) < (long) sizeof(Elf32_Ehdr) ||
+					size > INT_MAX || fseek(fp, 0, SEEK_SET) != 0)
 			{
 				fprintf(stderr, "Error, invalid file size\n");
 				fclose(fp);
@@ -145,12 +145,15 @@ unsigned char *load_file(const char *file)
 			}
 
 			size_t result = fread(data, 1, size, fp);
-			if (result < 0) {
+			if (result != (size_t) size) {
 				fprintf(stderr, "Error, could not read the ELF\n");
+				free(data);
+				data = NULL;
 				fclose(fp);
 				break;
 			}
 			fclose(fp);
+			g_elfsize = (size_t) size;
 		}
 		else
 		{
@@ -222,9 +225,17 @@ int validate_header(unsigned char *data)
 			break;
 		}
 
-		if(g_elfhead.iShnum < g_elfhead.iShstrndx)
+		if(g_elfhead.iShstrndx == 0 || g_elfhead.iShstrndx >= g_elfhead.iShnum)
 		{
-			fprintf(stderr, "Error, number of headers is less than section string index\n");
+			fprintf(stderr, "Error, invalid section string table index\n");
+			break;
+		}
+
+		if(g_elfhead.iShentsize != sizeof(Elf32_Shdr) ||
+				g_elfhead.iShoff > g_elfsize ||
+				g_elfhead.iShnum > (g_elfsize - g_elfhead.iShoff) / sizeof(Elf32_Shdr))
+		{
+			fprintf(stderr, "Error, invalid section header table\n");
 			break;
 		}
 
@@ -274,7 +285,16 @@ int load_sections(unsigned char *data)
 				g_elfsections[i].iEntsize = LW(sect->sh_entsize);
 				g_elfsections[i].iIndex = i;
 
-				if(g_elfsections[i].iOffset != 0)
+				/* NOBITS sections occupy memory but have no file data. */
+				if(g_elfsections[i].iType != SHT_NOBITS &&
+						(g_elfsections[i].iOffset > g_elfsize ||
+						g_elfsections[i].iSize > g_elfsize - g_elfsections[i].iOffset))
+				{
+					fprintf(stderr, "Error, section %d extends beyond the ELF\n", i);
+					return 0;
+				}
+
+				if(g_elfsections[i].iType != SHT_NOBITS && g_elfsections[i].iOffset != 0)
 				{
 					g_elfsections[i].pData = g_elfdata + g_elfsections[i].iOffset;
 				}
@@ -289,9 +309,38 @@ int load_sections(unsigned char *data)
 				}
 			}
 
+			const struct ElfSection *strings = &g_elfsections[g_elfhead.iShstrndx];
+			if(strings->iType != SHT_STRTAB || strings->pData == NULL || strings->iSize == 0)
+			{
+				fprintf(stderr, "Error, invalid section string table\n");
+				return 0;
+			}
+
 			/* Okay so we have loaded all the sections, lets find relocations and fix up the names */
 			for(i = 0; i < g_elfhead.iShnum; i++)
 			{
+				if(g_elfsections[i].iName >= strings->iSize)
+				{
+					fprintf(stderr, "Error, invalid name offset for section %d\n", i);
+					return 0;
+				}
+				const char *name = (const char *) strings->pData + g_elfsections[i].iName;
+				size_t remaining = strings->iSize - g_elfsections[i].iName;
+				const char *end = memchr(name, '\0', remaining < sizeof(g_elfsections[i].szName) ?
+						remaining : sizeof(g_elfsections[i].szName));
+				if(end == NULL)
+				{
+					fprintf(stderr, "Error, section %d name is too long or unterminated\n", i);
+					return 0;
+				}
+				memcpy(g_elfsections[i].szName, name, (size_t) (end - name) + 1);
+
+				if((g_elfsections[i].iType == SHT_REL || g_elfsections[i].iType == SHT_PRXRELOC) &&
+						g_elfsections[i].iInfo >= g_elfhead.iShnum)
+				{
+					fprintf(stderr, "Error, invalid relocation target for section %d\n", i);
+					return 0;
+				}
 				if(((g_elfsections[i].iType == SHT_REL) || (g_elfsections[i].iType == SHT_PRXRELOC)) 
 						&& (g_elfsections[g_elfsections[i].iInfo].iFlags & SHF_ALLOC))
 				{
@@ -300,7 +349,6 @@ int load_sections(unsigned char *data)
 					g_elfsections[i].blOutput = 1;
 				}
 
-				strcpy(g_elfsections[i].szName, (char *) (g_elfsections[g_elfhead.iShstrndx].pData + g_elfsections[i].iName));
 				if(strcmp(g_elfsections[i].szName, PSP_MODULE_INFO_NAME) == 0)
 				{
 					g_modinfo = &g_elfsections[i];
@@ -870,6 +918,7 @@ void output_shstrtab(unsigned char *data)
 int output_prx(const char *prxfile)
 {
 	int size;
+	int ret = 0;
 	unsigned char *data;
 	FILE *fp;
 
@@ -895,8 +944,11 @@ int output_prx(const char *prxfile)
 		fp = fopen(prxfile, "wb");
 		if(fp != NULL)
 		{
-			fwrite(data, 1, size, fp);
-			fclose(fp);
+			int written = fwrite(data, 1, size, fp) == (size_t) size;
+			if(fclose(fp) == 0 && written)
+				ret = 1;
+			else
+				fprintf(stderr, "Error, could not write output file %s\n", prxfile);
 		}
 		else
 		{
@@ -907,7 +959,7 @@ int output_prx(const char *prxfile)
 	}
 	while(0);
 
-	return 0;
+	return ret;
 }
 
 /* Free allocated memory */
@@ -928,18 +980,19 @@ void free_data(void)
 
 int main(int argc, char **argv)
 {
+	int ret = 0;
 	if(process_args(argc, argv))
 	{
 		if(load_elf(g_infile))
 		{
-			(void) output_prx(g_outfile);
-			free_data();
+			ret = output_prx(g_outfile);
 		}
+		free_data();
 	}
 	else
 	{
 		print_help();
 	}
 
-	return 0;
+	return ret ? EXIT_SUCCESS : EXIT_FAILURE;
 }
