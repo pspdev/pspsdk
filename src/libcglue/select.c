@@ -21,25 +21,26 @@
 #include "fdman.h"
 
 #define SELECT_POLLING_DELAY_IN_us	100
-#define SCE_FD_SET(n, p) \
-	((p)->fds_bits[((n) & 0xFF) /_NFDBITS] |= (1 << ((n) % _NFDBITS)))
+#define SCE_FD_SETSIZE 256
+#define SCE_NFDBITS 32
+
+/* Firmware socket IDs are independent of newlib's public fd_set size. */
+typedef struct {
+	uint32_t bits[SCE_FD_SETSIZE / SCE_NFDBITS];
+} SceSocketFdSet;
 
 #ifdef F_select
 static int __poll_select(int n, fd_set *readfds, fd_set *writefds, fd_set *exceptfds)
 {
 	int fd, count;
 	fd_set ready_readfds, ready_writefds, ready_exceptfds;
-	fd_set scereadfds, scewritefds;
 	SceKernelMppInfo info;
-	struct SceNetInetTimeval scetv;
 
 	FD_ZERO(&ready_readfds);
 	FD_ZERO(&ready_writefds);
 	FD_ZERO(&ready_exceptfds);
 
 	info.size = sizeof(info);
-	scetv.tv_sec = 0;
-	scetv.tv_usec = 0;
 	count = 0;
 
 	for (fd = 0; fd < n; fd++)
@@ -82,48 +83,52 @@ static int __poll_select(int n, fd_set *readfds, fd_set *writefds, fd_set *excep
 						}
 					} 
 					break;
-				case __DESCRIPTOR_TYPE_SOCKET:
-					if (readfds && FD_ISSET(fd, readfds)) {
-						int sce_ret, sce_fd;
-						sce_fd = __descriptormap[fd]->descriptor;
-						FD_ZERO(&scereadfds);
-						SCE_FD_SET(sce_fd, &scereadfds);
-						errno = 0;
-						sce_ret = sceNetInetSelect (sce_fd+1, &scereadfds, NULL, NULL, &scetv);
-						if (sce_ret>0) {
+				case __DESCRIPTOR_TYPE_SOCKET: {
+					int want_read = readfds && FD_ISSET(fd, readfds);
+					int want_write = writefds && FD_ISSET(fd, writefds);
+					int want_except = exceptfds && FD_ISSET(fd, exceptfds);
+					if (!want_read && !want_write && !want_except)
+						break;
+
+					uint32_t sce_fd = __descriptormap[fd]->descriptor;
+					if (sce_fd >= SCE_FD_SETSIZE) {
+						errno = EBADF;
+						return -1;
+					}
+					unsigned int word = sce_fd / SCE_NFDBITS;
+					uint32_t bit = 1u << (sce_fd % SCE_NFDBITS);
+					SceSocketFdSet scereadfds = {0}, scewritefds = {0}, sceexceptfds = {0};
+					SceNetInetTimeval scetv = {0, 0};
+					scereadfds.bits[word] = bit;
+					scewritefds.bits[word] = bit;
+					sceexceptfds.bits[word] = bit;
+
+					/* The public firmware declaration uses fd_set *, but the
+					   native bitmap has room for 256 socket IDs. */
+					int sce_ret = sceNetInetSelect(sce_fd + 1,
+						want_read ? (fd_set *)&scereadfds : NULL,
+						want_write ? (fd_set *)&scewritefds : NULL,
+						want_except ? (fd_set *)&sceexceptfds : NULL, &scetv);
+					if (sce_ret < 0) {
+						errno = sceNetInetGetErrno();
+						return -1;
+					}
+					if (sce_ret > 0) {
+						if (want_read && (scereadfds.bits[word] & bit)) {
 							FD_SET(fd, &ready_readfds);
 							count++;
 						}
-						else if (sce_ret == -1) {
-							errno = sceNetInetGetErrno();
-							if (exceptfds && FD_ISSET(fd, exceptfds)) {
-								FD_SET(fd, &ready_exceptfds);
-								count++;
-							} else {
-								count = -1;
-							}
-						}
-					}
-					if (writefds && FD_ISSET(fd, writefds)) {
-						int sce_ret;
-						FD_ZERO(&scewritefds);
-						SCE_FD_SET(__descriptormap[fd]->descriptor, &scewritefds);
-						sce_ret = sceNetInetSelect (__descriptormap[fd]->descriptor+1, NULL, &scewritefds, NULL, &scetv);
-						if (sce_ret>0) {
+						if (want_write && (scewritefds.bits[word] & bit)) {
 							FD_SET(fd, &ready_writefds);
 							count++;
 						}
-						else if (sce_ret == -1) {
-							if (exceptfds && FD_ISSET(fd, exceptfds)) {
-								FD_SET(fd, &ready_exceptfds);
-								count++;
-							} 
-							else {
-								count = -1;
-							}
+						if (want_except && (sceexceptfds.bits[word] & bit)) {
+							FD_SET(fd, &ready_exceptfds);
+							count++;
 						}
 					}
 					break;
+				}
 			}
 		} else {
 			/* anhanguera - 20070701
@@ -163,6 +168,11 @@ int	select(int n, fd_set *readfds, fd_set *writefds,
 {
 	int count;
 	clock_t start_time, time;
+
+	if (n < 0 || n > FD_SETSIZE || n > __FILENO_MAX) {
+		errno = EINVAL;
+		return -1;
+	}
 	
 	start_time = clock();
 
@@ -193,6 +203,14 @@ int	select(int n, fd_set *readfds, fd_set *writefds,
 		} 
 	}
 	
+	if (count == 0) {
+		if (readfds)
+			FD_ZERO(readfds);
+		if (writefds)
+			FD_ZERO(writefds);
+		if (exceptfds)
+			FD_ZERO(exceptfds);
+	}
 	return count;
 }
 #endif

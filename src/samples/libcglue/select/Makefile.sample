@@ -1,0 +1,11 @@
+TARGET = select_regression
+OBJS = main.o
+
+CFLAGS = -O2 -Wall -Werror
+LDFLAGS = -Wl,--wrap=sceNetInetSocket,--wrap=sceNetInetClose,--wrap=sceNetInetSelect,--wrap=sceNetInetGetErrno
+
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = libcglue select regression
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak
