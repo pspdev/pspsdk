@@ -674,6 +674,18 @@ int _kill(pid_t pid, int sig)
 }
 #endif
 
+#ifdef F__exit
+/* Newlib needs a termination hook even in PRXs built without crt0.
+   A custom runtime must supply its own policy if termination is expected.
+   Do not assume that this module owns the process or initialized libc. */
+__attribute__((weak, noreturn))
+void _exit(int status)
+{
+	(void)status;
+	__builtin_trap();
+}
+#endif
+
 #ifdef F__fork
 pid_t _fork(void)
 {

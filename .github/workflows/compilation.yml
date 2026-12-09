@@ -14,7 +14,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        apk add build-base autoconf automake zlib-dev bash git
+        apk add build-base autoconf automake zlib-dev bash git cmake
 
     - uses: actions/checkout@v7
 
@@ -32,6 +32,13 @@ jobs:
     - name: Compile Examples
       run: |
         cd src/samples && make -f Makefile.samples -j $(getconf _NPROCESSORS_ONLN)
+
+    - name: Check custom PRX build systems
+      run: |
+        export PSPDEV=/usr/local/pspdev
+        export PATH=$PSPDEV/bin:$PATH
+        cd src/samples/libcglue/custom_startup
+        sh check-build-systems.sh
     
     - name: Compress Samples folder folder
       run: |
