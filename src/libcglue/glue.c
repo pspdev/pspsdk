@@ -469,59 +469,83 @@ int _fcntl(int fd, int cmd, ...)
 #ifdef F_getdents
 int getdents(int fd, void *dd_buf, int count)
 {
-	struct dirent *dirp;
-	int rv, read;
-	SceIoDirent sceiode;
+	struct dirent entry;
+	int rv;
+	SceIoDirent sceiode = {0};
 
-	read = 0;
-   // NEEDED otherwise it will crash!!!
-   memset(&sceiode, 0, sizeof(SceIoDirent));
-   rv = sceIoDread(__descriptormap[fd]->descriptor, &sceiode);
-   if (rv < 0) {
-      return __set_errno(rv);
-   } else if (rv == 0) {
-      return read;
-   }
+	if (!__IS_FD_VALID(fd)) {
+		errno = EBADF;
+		return -1;
+	}
+	if (!__IS_FD_OF_TYPE(fd, __DESCRIPTOR_TYPE_FOLDER)) {
+		errno = ENOTDIR;
+		return -1;
+	}
+	if (dd_buf == NULL) {
+		errno = EFAULT;
+		return -1;
+	}
+	if (count < (int)sizeof(entry)) {
+		errno = EINVAL;
+		return -1;
+	}
 
-   read += sizeof(struct dirent);
-   dirp = (struct dirent *)dd_buf;
+	/* Leave d_private NULL: no device-specific information is requested. */
+	rv = sceIoDread(__descriptormap[fd]->descriptor, &sceiode);
+	if (rv <= 0)
+		return __set_errno(rv);
 
-   dirp->d_fileno = rv;
-   strncpy(dirp->d_name, sceiode.d_name, MAXNAMLEN);
-   dirp->d_name[MAXNAMLEN] = 0;
-   dirp->d_reclen = count;
-   switch (sceiode.d_stat.st_mode & FIO_S_IFMT) {
-      case FIO_S_IFLNK: dirp->d_type = DT_LNK;     break;
-      case FIO_S_IFDIR: dirp->d_type = DT_DIR;     break;
-      case FIO_S_IFREG: dirp->d_type = DT_REG;     break;
-      default:          dirp->d_type = DT_UNKNOWN; break;
-   }
-	
-	return read;
+	memset(&entry, 0, sizeof(entry));
+	entry.d_fileno = rv;
+	memcpy(entry.d_name, sceiode.d_name, sizeof(entry.d_name) - 1);
+	entry.d_reclen = sizeof(entry);
+	switch (sceiode.d_stat.st_mode & FIO_S_IFMT) {
+		case FIO_S_IFLNK: entry.d_type = DT_LNK;     break;
+		case FIO_S_IFDIR: entry.d_type = DT_DIR;     break;
+		case FIO_S_IFREG: entry.d_type = DT_REG;     break;
+		default:          entry.d_type = DT_UNKNOWN; break;
+	}
+
+	memcpy(dd_buf, &entry, sizeof(entry));
+	return sizeof(entry);
 }
 #endif
 
 #ifdef F__lseek
 static off_t _lseekDir(int fd, off_t offset, int whence)
 {
-	int i;
+	off_t i;
+	int rv;
 	SceUID uid;
-	SceIoDirent sceiode;
 
-	if (whence != SEEK_SET || __descriptormap[fd]->filename == NULL) {
+	if (whence != SEEK_SET || offset < 0 || __descriptormap[fd]->filename == NULL) {
 		errno = EINVAL;
 		return -1;
 	}
 
-	sceIoDclose(__descriptormap[fd]->descriptor);
+	/* Keep the old directory open until the replacement is positioned. */
 	uid = sceIoDopen(__descriptormap[fd]->filename);
-	__descriptormap[fd]->descriptor = uid;
+	if (uid < 0)
+		return __set_errno(uid);
+
 	for (i = 0; i < offset; i++) {
-		// NEEDED otherwise it will crash!!!
-		memset(&sceiode, 0, sizeof(SceIoDirent));
-		sceIoDread(uid, &sceiode);
+		SceIoDirent sceiode = {0};
+		rv = sceIoDread(uid, &sceiode);
+		if (rv <= 0) {
+			sceIoDclose(uid);
+			if (rv < 0)
+				return __set_errno(rv);
+			errno = EINVAL;
+			return -1;
+		}
 	}
 
+	rv = sceIoDclose(__descriptormap[fd]->descriptor);
+	if (rv < 0) {
+		sceIoDclose(uid);
+		return __set_errno(rv);
+	}
+	__descriptormap[fd]->descriptor = uid;
 	return offset;
 }
 

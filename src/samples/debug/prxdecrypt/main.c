@@ -140,8 +140,11 @@ void decrypt_files(const char *basedir, const char *destdir)
 	fd = sceIoDopen(basedir);
 	if(fd >= 0)
 	{
-		while(sceIoDread(fd, &g_dir) > 0)
+		for (;;)
 		{
+			memset(&g_dir, 0, sizeof(g_dir));
+			if (sceIoDread(fd, &g_dir) <= 0)
+				break;
 			if((g_dir.d_stat.st_attr & FIO_SO_IFDIR) == 0)
 			{
 				strcpy(g_infile, basedir);
