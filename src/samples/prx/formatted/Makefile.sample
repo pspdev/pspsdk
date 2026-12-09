@@ -1,0 +1,6 @@
+TARGET = formatted
+OBJS = main.o exports.o
+CFLAGS = -O2 -Wall
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build_prx.mak
