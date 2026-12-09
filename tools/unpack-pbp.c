@@ -21,6 +21,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 
 #ifdef HAVE_MALLOC_H
 #include <malloc.h>
@@ -86,19 +87,20 @@ int main(int argc, char *argv[]) {
       return -1;
    }
    
-   // Get the size of the PBP
-   fseek(infile, 0, SEEK_END);
-   total_size = ftell(infile);
-   fseek(infile, 0, SEEK_SET);
-   if (total_size < 0) {
+   // Get the size of the PBP without narrowing an unchecked file length.
+   long file_size;
+   if (fseek(infile, 0, SEEK_END) != 0 ||
+       (file_size = ftell(infile)) < 0 || file_size > INT_MAX ||
+       fseek(infile, 0, SEEK_SET) != 0) {
       printf("ERROR: Could not get the input file size.\n");
       fclose(infile);
       return -1;
    }
+   total_size = (int)file_size;
    
    // Read in the header
    size_t result = fread(&header, sizeof(HEADER), 1, infile);
-   if (result < 0) {
+   if (result != 1) {
       printf("ERROR: Could not read the input file header.\n");
       fclose(infile);
       return -1;
@@ -108,6 +110,7 @@ int main(int argc, char *argv[]) {
    for (loop0 = 0; loop0 < sizeof(correct_sig); loop0++) {
       if (header.signature[loop0] != correct_sig[loop0]) {
          printf("ERROR: Input file is not a PBP file.\n");
+         fclose(infile);
          return -1;
       }
    }
@@ -121,13 +124,11 @@ int main(int argc, char *argv[]) {
    
 #endif
    
-   // Validate the section table. The offsets come straight from the file:
-   // if they are not monotonic or point past the end of the file, the sizes
-   // computed below wrap around and the tool copies unrelated buffer contents
-   // into the output files.
+   // Validate all section offsets before opening any output files.
+   // Equal offsets represent empty sections, and EOF is a valid boundary.
    for (loop0 = 0; loop0 < 8; loop0++) {
-      if ((header.offset[loop0] < 0) || (header.offset[loop0] > total_size)) {
-         printf("ERROR: Section %d offset (0x%08X) is outside the file (%d bytes).\n",
+      if ((header.offset[loop0] < (int)sizeof(header)) || (header.offset[loop0] > total_size)) {
+         printf("ERROR: Section %d offset (0x%08X) is outside the payload (%d bytes in file).\n",
                 loop0, header.offset[loop0], total_size);
          fclose(infile);
          return -1;

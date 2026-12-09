@@ -18,6 +18,10 @@ tools/psp-config
 tools/psp-fixup-imports
 tools/psp-prxgen
 tools/unpack-pbp
+tools/test-unpack-pbp
+tools/test-unpack-pbp.log
+tools/test-unpack-pbp.trs
+tools/test-suite.log
 
 Makefile.in
 Makefile
@@ -34,6 +38,7 @@ configure
 depcomp
 install-sh
 missing
+test-driver
 src/base/linkfile.prx
 stamp-h1
 .clang-format

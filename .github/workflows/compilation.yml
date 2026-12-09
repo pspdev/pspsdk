@@ -24,6 +24,7 @@ jobs:
         export PSPDEV=/usr/local/pspdev
         export PATH=$PATH:$PSPDEV/bin
         ./build-and-install.sh
+        make -C tools check -j $(getconf _NPROCESSORS_ONLN)
     
     - name: Get short SHA
       id: slug
