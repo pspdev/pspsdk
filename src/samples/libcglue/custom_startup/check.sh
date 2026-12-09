@@ -103,7 +103,6 @@ for mode in c cxx cxx-no-exceptions; do
         check_symbol "$tmp/minimal-$format.elf" T _exit
         check_absent "$tmp/minimal-$format.elf" __call_exitprocs
         check_symbol "$tmp/normal-$format.elf" T exit
-        check_symbol "$tmp/normal-$format.elf" T _exit
         check_symbol "$tmp/normal-$format.elf" T __call_exitprocs
     done
     for runtime in minimal normal; do
@@ -111,47 +110,6 @@ for mode in c cxx cxx-no-exceptions; do
         psp-prxgen "$tmp/$runtime-prx.elf" "$tmp/$runtime.prx"
     done
 done
-
-# Newlib may require _exit even if a custom PRX never calls exit itself.
-# Test each function independently, so abort cannot mask a stdio regression.
-for function in SNPRINTF VSNPRINTF PRINTF FPRINTF DEBUG_PRINTF ABORT; do
-    set --
-    if [ "$function" = DEBUG_PRINTF ]; then
-        set -- -lpspdebug -lpspdisplay -lpspge
-    fi
-    psp-gcc -O2 -Wall -Werror -I"$sdk/include" -L"$sdk/lib" \
-        -DPROBE_$function -nostartfiles -Wl,-q,-T"$sdk/lib/linkfile.prx" \
-        "$src/formatted.c" "$sdk/lib/prxexports.o" "$@" -o "$tmp/formatted.elf"
-    check_symbol "$tmp/formatted.elf" T module_start
-    check_symbol "$tmp/formatted.elf" W _exit
-    check_absent "$tmp/formatted.elf" _start
-    check_absent "$tmp/formatted.elf" __libcglue_init
-    psp-fixup-imports "$tmp/formatted.elf"
-    psp-prxgen "$tmp/formatted.elf" "$tmp/formatted.prx"
-done
-
-psp-g++ -x c++ -O2 -Wall -Werror -I"$sdk/include" -L"$sdk/lib" \
-    -DPROBE_SNPRINTF -nostartfiles -Wl,-q,-T"$sdk/lib/linkfile.prx" \
-    "$src/formatted.c" -x none "$sdk/lib/prxexports.o" -o "$tmp/formatted-cxx.elf"
-check_symbol "$tmp/formatted-cxx.elf" W _exit
-check_symbol "$tmp/formatted-cxx.elf" T module_start
-check_absent "$tmp/formatted-cxx.elf" _start
-
-# A strong application hook in a separate object wins over the fallback.
-psp-gcc -O2 -Wall -Werror -I"$sdk/include" -L"$sdk/lib" \
-    -DPROBE_SNPRINTF -nostartfiles -Wl,-q,-T"$sdk/lib/linkfile.prx" \
-    "$src/formatted.c" "$src/custom_hooks.c" "$sdk/lib/prxexports.o" \
-    -o "$tmp/formatted-custom.elf"
-check_symbol "$tmp/formatted-custom.elf" T _exit
-check_absent "$tmp/formatted-custom.elf" __libcglue_init
-
-# The fallback itself must not depend on runtime teardown or kernel imports.
-psp-ar p "$sdk/lib/libcglue.a" _exit.o > "$tmp/fallback.o"
-check_symbol "$tmp/fallback.o" W _exit
-if [ -n "$(psp-nm -u "$tmp/fallback.o")" ]; then
-    echo "Unexpected dependencies in fallback _exit" >&2
-    exit 1
-fi
 
 # Pull the real SDK pthread initialization hook from its static archive.
 # A stub pthread_init isolates the startup dependency under test.

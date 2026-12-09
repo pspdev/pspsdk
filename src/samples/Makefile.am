@@ -74,6 +74,7 @@ SAMPLES = \
 	net/wlanscan \
 	net/wlanscan_elf \
 	power \
+	prx/formatted \
 	prx/prx_loader \
 	prx/testprx \
 	sascore \
