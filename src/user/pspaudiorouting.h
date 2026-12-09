@@ -16,11 +16,22 @@ extern "C" {
 #endif /* __cplusplus */
 
 /**
+ * @file pspaudiorouting.h
+ *
+ * The kernel stubs use the earliest known NIDs for compatibility with
+ * custom firmware (CFW) NID resolvers. Kernel NIDs were randomized for
+ * most system modules starting with firmware 3.70, so older kernel NIDs
+ * may match the corresponding user NIDs. If the CFW resolver does not
+ * support a particular import, use firmware-specific stubs or import.S.
+ */
+
+/**
  * Set routing mode.
  *
- * @param mode The routing mode to set (0 or 1)
+ * @param mode The routing mode to set (0 through 3).
  *
- * @return the previous routing mode, or < 0 on error
+ * @return The previous routing mode on success, or `0x802C01FE` if the
+ * mode is invalid. An invalid mode leaves the current routing mode unchanged.
 */
 int sceAudioRoutingSetMode( int mode );
 
@@ -39,9 +50,10 @@ int sceAudioRoutingGetVolumeMode(void);
 
 /** Set the routing volume mode.
  *
- * @param vol_mode The routing volume to set (`0` or `1`).
+ * @param vol_mode The routing volume mode to set (`0` or `1`).
  *
- * @return `0` on success, `< 0` on error.
+ * @return `0` on success, or `0x802C01FE` if the mode is invalid.
+ * An invalid mode leaves the current routing volume mode unchanged.
  */
 int sceAudioRoutingSetVolumeMode(int vol_mode);
 
