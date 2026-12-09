@@ -21,6 +21,9 @@ tools/unpack-pbp
 tools/test-unpack-pbp
 tools/test-unpack-pbp.log
 tools/test-unpack-pbp.trs
+tools/test-psp-prxgen
+tools/test-psp-prxgen.log
+tools/test-psp-prxgen.trs
 tools/test-suite.log
 
 Makefile.in
