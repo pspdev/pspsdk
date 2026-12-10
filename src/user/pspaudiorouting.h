@@ -18,10 +18,12 @@ extern "C" {
 /**
  * @file pspaudiorouting.h
  *
- * The kernel stubs use the earliest known NIDs for compatibility with
- * custom firmware (CFW) NID resolvers. Kernel NIDs were randomized for
- * most system modules starting with firmware 3.70, so older kernel NIDs
- * may match the corresponding user NIDs. If the CFW resolver does not
+ * Kernel NID randomization was introduced in firmware 3.70, with the
+ * last changes occurring in firmware 6.60. Firmware 6.61 retains the
+ * 6.60 NIDs.
+ *
+ * PSPSDK kernel stubs use the earliest known NIDs for compatibility
+ * with custom firmware (CFW) NID resolvers. If the CFW resolver does not
  * support a particular import, use firmware-specific stubs or import.S.
  */
 
