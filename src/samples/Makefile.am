@@ -84,6 +84,7 @@ SAMPLES = \
 	savedata/decrypt \
 	savedata/encrypt \
 	template/elf_template \
+	template/param_sfo \
 	template/prx_template \
 	template/lib_template \
 	template/kprx_template \
