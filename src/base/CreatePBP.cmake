@@ -1,4 +1,4 @@
-# File defining macro outputting PSP-specific EBOOT.PBP out of passed executable target.
+# File defining function outputting PSP-specific EBOOT.PBP out of passed executable target.
 #
 # Copyright 2020 - Daniel 'dbeef' Zalega
 # Copyright 2021 - max_ishere
@@ -10,7 +10,25 @@ option(PSPEMU "Does VITA PSPemu specific processes when needed" OFF)
 option(BUILD_PRX "Build a PRX for use with PSPLink" OFF)
 option(ENC_PRX "Encrypt the PRX to allow running on official firmware" OFF)
 
-macro(create_pbp_file)
+function(create_pbp_file)
+
+  set(sfoDwordArgs
+    ATTRIBUTE BOOTABLE DISC_NUMBER DISC_TOTAL HRKGMP_VER
+    PARENTAL_LEVEL REGION USE_USB EFAWARE
+  )
+  set(sfoStringArgs
+    CATEGORY DISC_ID DISC_VERSION DRIVER_PATH PBOOT_TITLE
+    PSP_SYSTEM_VER UPDATER_VER
+  )
+  # PSP firmware uses unpadded language IDs (PSP_SYSTEMPARAM_LANGUAGE_*).
+  # Also accept the two-digit spelling used in PARAM.SFO documentation.
+  set(localizedTitleAliases)
+  foreach(language RANGE 0 11)
+    list(APPEND sfoStringArgs "TITLE_${language}")
+    if(language LESS 10)
+      list(APPEND localizedTitleAliases "TITLE_0${language}")
+    endif()
+  endforeach()
 
   set(oneValueArgs
     TARGET          # defined by an add_executable call before calling create_pbp_file
@@ -24,8 +42,7 @@ macro(create_pbp_file)
     PSAR_PATH       # optional, absolute path to data.psar file
     VERSION         # optional, adds version information to PARAM.SFO
     OUTPUT_DIR      # optional, set the output directory for the EBOOT.PBP
-    MEMSIZE         # optional, set to 1 by default for allowing access to all available memory. Can be set to 2 for better Vita compatibility, but limited memory access
-    EFAWARE         # optional, set to 1 to mark the homebrew is aware of `EF:` drive
+    MEMSIZE         # optional, defaults to 2 for Vita compatibility; use 1 for all available memory
   )
   set(options
     PBOOT     # optional, generates a PBOOT.PBP instead of EBOOT.PBP
@@ -33,7 +50,27 @@ macro(create_pbp_file)
     BUILD_PRX # optional, generates and uses PRX file instead of ELF in EBOOT.PBP
     ENC_PRX   # optional, replaces PRX file with encrypted version.
   )
-  cmake_parse_arguments("ARG" "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
+  cmake_parse_arguments(PARSE_ARGV 0 ARG "${options}"
+    "${oneValueArgs};${sfoDwordArgs};${sfoStringArgs};${localizedTitleAliases}" "")
+
+  foreach(arg IN LISTS ARG_KEYWORDS_MISSING_VALUES)
+    if(arg IN_LIST sfoDwordArgs OR arg IN_LIST sfoStringArgs OR arg IN_LIST localizedTitleAliases)
+      message(FATAL_ERROR "create_pbp_file: missing value for ${arg}")
+    endif()
+  endforeach()
+  foreach(arg IN LISTS ARG_UNPARSED_ARGUMENTS)
+    if(arg MATCHES "^TITLE_[0-9]+$")
+      message(FATAL_ERROR "create_pbp_file: unsupported localized title key ${arg}")
+    endif()
+  endforeach()
+  foreach(language RANGE 0 9)
+    if(DEFINED ARG_TITLE_0${language})
+      if(DEFINED ARG_TITLE_${language})
+        message(FATAL_ERROR "create_pbp_file: both TITLE_${language} and TITLE_0${language} were specified")
+      endif()
+      set(ARG_TITLE_${language} "${ARG_TITLE_0${language}}")
+    endif()
+  endforeach()
 
   # set mksfoex parameter if VERSION was not defined
   if (NOT DEFINED ARG_VERSION)
@@ -45,7 +82,7 @@ macro(create_pbp_file)
     set(ARG_SFO_PATH "")
   endif()
 
-  if (PBOOT)
+  if (PBOOT OR ARG_PBOOT)
     set(PBP_FILENAME "PBOOT.PBP")
   else()
     set(PBP_FILENAME "EBOOT.PBP")
@@ -56,18 +93,19 @@ macro(create_pbp_file)
     set(ARG_OUTPUT_DIR $<TARGET_FILE_DIR:${ARG_TARGET}>)
   else()
     # Make sure the output directory exists
-    if(NOT IS_DIRECTORY ${ARG_OUTPUT_DIR})
+    if(NOT IS_DIRECTORY "${ARG_OUTPUT_DIR}")
       add_custom_command(
         TARGET ${ARG_TARGET}
         POST_BUILD COMMAND
         ${CMAKE_COMMAND} -E make_directory
-        ${ARG_OUTPUT_DIR}
+        "${ARG_OUTPUT_DIR}"
+        VERBATIM
       )
     endif()
   endif()
 
   # As pack-pbp takes undefined arguments in form of "NULL" string,
-  # set each undefined macro variable to such value:
+  # set each undefined legacy packaging argument to such value:
   foreach(arg ${oneValueArgs})
     if (NOT DEFINED ARG_${arg})
       set(ARG_${arg} "NULL")
@@ -133,7 +171,7 @@ macro(create_pbp_file)
       COMMENT "Calling prxgen for target ${ARG_TARGET}"
     )
 
-    if (ARG_ENC_PRX AND PBOOT AND PSPEMU)
+    if (ARG_ENC_PRX AND (PBOOT OR ARG_PBOOT) AND PSPEMU)
       set(ENC_VITA_PBOOT_PARAM "--pspemu-pboot")
     else()
       set(ENC_VITA_PBOOT_PARAM "")
@@ -163,28 +201,34 @@ macro(create_pbp_file)
       )
   endif()
 
-  if (${ARG_MEMSIZE} STREQUAL "NULL")
+  if ("${ARG_MEMSIZE}" STREQUAL "NULL")
     set(ARG_MEMSIZE "2")
   endif()
 
-  if (${ARG_EFAWARE} STREQUAL "NULL")
-    set(MKSFO_EFAWARE_ARG "")
-  else ()
-    set(MKSFO_EFAWARE_ARG "-d EFAWARE=${ARG_EFAWARE}")
-  endif()
-
-  if(PBOOT)
-    set(MKSFO_PBOOT_ARG "-p")
-  else()
-    set(MKSFO_PBOOT_ARG "")
-  endif()
-
   if(NOT ARG_SFO_PATH)
+    set(mksfoArgs)
+    if(PBOOT OR ARG_PBOOT)
+      list(APPEND mksfoArgs "-p")
+    endif()
+    # Test presence, not truthiness: zero is a valid DWORD value.
+    foreach(arg IN LISTS sfoDwordArgs sfoStringArgs)
+      if(DEFINED ARG_${arg} AND NOT (arg STREQUAL "EFAWARE" AND ARG_EFAWARE STREQUAL "NULL"))
+        if(arg IN_LIST sfoDwordArgs)
+          set(type "-d")
+        else()
+          set(type "-s")
+        endif()
+        string(REPLACE ";" "\\;" value "${ARG_${arg}}")
+        list(APPEND mksfoArgs "${type}" "${arg}=${value}")
+      endif()
+    endforeach()
     add_custom_command(
       TARGET ${ARG_TARGET}
       POST_BUILD COMMAND
-      "${PSPDEV}/bin/mksfoex" "${MKSFO_PBOOT_ARG}" "${MKSFO_EFAWARE_ARG}" "-d" "MEMSIZE=${ARG_MEMSIZE}" "-s" "APP_VER=${ARG_VERSION}" "${ARG_TITLE}" "${ARG_OUTPUT_DIR}/PARAM.SFO"
+      "${PSPDEV}/bin/mksfoex" ${mksfoArgs} "-d" "MEMSIZE=${ARG_MEMSIZE}" "-s" "APP_VER=${ARG_VERSION}"
+      -- "${ARG_TITLE}" "${ARG_OUTPUT_DIR}/PARAM.SFO"
       COMMENT "Calling mksfoex for target ${ARG_TARGET}"
+      VERBATIM
       )
     set(SFO_PATH "${ARG_OUTPUT_DIR}/PARAM.SFO")
   else()
@@ -198,6 +242,7 @@ macro(create_pbp_file)
       "${PSPDEV}/bin/pack-pbp" "${ARG_OUTPUT_DIR}/${PBP_FILENAME}" "${SFO_PATH}" "${ARG_ICON_PATH}" "${ARG_ANIM_PATH}" "${ARG_PREVIEW_PATH}"
       "${ARG_BACKGROUND_PATH}" "${ARG_MUSIC_PATH}" "$<TARGET_FILE:${ARG_TARGET}>.prx" "${ARG_PSAR_PATH}"
       COMMENT "Calling pack-pbp with PRX file for target ${ARG_TARGET}"
+      VERBATIM
       )
   else()
     add_custom_command(
@@ -206,6 +251,7 @@ macro(create_pbp_file)
       "${PSPDEV}/bin/pack-pbp" "${ARG_OUTPUT_DIR}/${PBP_FILENAME}" "${SFO_PATH}" "${ARG_ICON_PATH}" "${ARG_ANIM_PATH}" "${ARG_PREVIEW_PATH}"
       "${ARG_BACKGROUND_PATH}" "${ARG_MUSIC_PATH}" "$<TARGET_FILE:${ARG_TARGET}>" "${ARG_PSAR_PATH}"
       COMMENT "Calling pack-pbp with ELF file for target ${ARG_TARGET}"
+      VERBATIM
       )
   endif()
 
@@ -213,8 +259,9 @@ macro(create_pbp_file)
     add_custom_command(
       TARGET ${ARG_TARGET} POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E remove
-      ${ARG_OUTPUT_DIR}/PARAM.SFO
+      "${ARG_OUTPUT_DIR}/PARAM.SFO"
       COMMENT "Cleaning up PARAM.SFO for target ${ARG_TARGET}"
+      VERBATIM
     )
   endif()
 
@@ -224,4 +271,4 @@ macro(create_pbp_file)
     ${CMAKE_COMMAND} -E cmake_echo_color --cyan "${PBP_FILENAME} file created for target ${ARG_TARGET}."
   )
 
-endmacro()
+endfunction()
