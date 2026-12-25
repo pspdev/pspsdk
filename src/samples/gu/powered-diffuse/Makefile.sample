@@ -1,0 +1,13 @@
+TARGET = gu-powered-diffuse
+OBJS = main.o
+
+CFLAGS = -Wall -Wextra -Werror -O2
+LDFLAGS = -Wl,--wrap=__assert_func
+LIBS = -lpspgud
+BUILD_PRX = 1
+
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = GU Powered diffuse lighting
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak
