@@ -278,6 +278,7 @@ static void sceGuResetGlobalVariables(void)
 		context->sprite_mode[1] = 0;
 		context->sprite_mode[2] = 0;
 		context->sprite_mode[3] = 0;
+		context->draw_format = gu_draw_buffer.pixel_size;
 		context->clear_color = 0;
 		context->clear_stencil = 0;
 		context->clear_depth = 0xffff;

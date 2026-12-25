@@ -401,7 +401,8 @@ void sceGuDispBuffer(int width, int height, void* dispbp, int dispbw);
 void sceGuDrawBuffer(int psm, void* fbp, int fbw);
 
 /**
-  * Set draw buffer directly, not storing parameters in the context
+  * Set the draw buffer for this list without changing the persistent framebuffer.
+  * Clears in this list use the selected pixel format.
   *
   * @param psm - Pixel format to use for rendering
   * @param fbp - VRAM pointer to where the draw buffer starts

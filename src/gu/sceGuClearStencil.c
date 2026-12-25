@@ -13,7 +13,7 @@ void sceGuClearStencil(unsigned int stencil)
 #ifdef GU_DEBUG
 	printf("sceGuClearStencil(%u);\n", stencil);
 	assert(gu_init && "GU not initialized");
-	switch (gu_draw_buffer.pixel_size)
+	switch (gu_contexts[gu_curr_context].draw_format)
 	{
 	case GU_PSM_8888:
 		assert(stencil <= 255 && "Invalid stencil value for GU_PSM_8888");
