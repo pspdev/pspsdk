@@ -27,7 +27,6 @@ SAMPLES = \
 	gu/envmap \
 	gu/font \
 	gu/integerdrawing \
-	gu/list-start \
 	gu/lights \
 	gu/lines \
 	gu/logic \
