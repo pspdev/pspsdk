@@ -21,5 +21,5 @@ void sceGuTexMapMode(int mode, unsigned int lu, unsigned int lv)
 	context->texture_map_mode = mode & 0x03;
 
 	sendCommandi(TEX_MAP_MODE, context->texture_proj_map_mode | (mode & 0x03));
-	sendCommandi(TEX_SHADE_MAPPING, (lu << 8) | (lv & 0x03));
+	sendCommandi(TEX_SHADE_MAPPING, ((lv & 0x03) << 8) | (lu & 0x03));
 }
