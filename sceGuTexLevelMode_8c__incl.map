@@ -1,0 +1,14 @@
+<map id="gu/sceGuTexLevelMode.c" name="gu/sceGuTexLevelMode.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,178,31"/>
+<area shape="rect" id="Node000002" href="$guInternal_8h.html" title=" " alt="" coords="47,79,136,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,31,94,63,89,63,89,31"/>
+<area shape="rect" id="Node000003" href="$pspgu_8h.html" title=" " alt="" coords="58,153,125,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,105,94,137,89,137,89,105"/>
+<area shape="rect" id="Node000004" href="$psptypes_8h.html" title=" " alt="" coords="50,300,133,326"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="92,179,85,227,85,256,89,284,83,285,80,257,80,226,86,178"/>
+<area shape="rect" id="Node000006" href="$pspge_8h.html" title=" " alt="" coords="94,226,161,252"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="100,177,117,211,112,214,95,180"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="60,374,123,399"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="94,326,94,358,89,358,89,326"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="124,253,107,287,102,285,119,251"/>
+</map>
