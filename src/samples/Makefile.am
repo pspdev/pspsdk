@@ -45,6 +45,7 @@ SAMPLES = \
 	gu/splinesurface \
 	gu/sprite \
 	gu/text \
+	gu/texmap-lights \
 	gu/timing \
 	gu/vertex \
 	gu/vsync30FPS \
