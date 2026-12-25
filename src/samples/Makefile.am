@@ -24,7 +24,6 @@ SAMPLES = \
 	gu/copy \
 	gu/doublelist \
 	gu/cube \
-	gu/display-state \
 	gu/envmap \
 	gu/font \
 	gu/integerdrawing \
