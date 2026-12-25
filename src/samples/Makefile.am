@@ -30,6 +30,7 @@ SAMPLES = \
 	gu/lights \
 	gu/lines \
 	gu/logic \
+	gu/model-alpha \
 	gu/morph \
 	gu/morphskin \
 	gu/ortho \
