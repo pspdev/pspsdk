@@ -16,7 +16,5 @@ void sceGuShadeModel(int mode)
 	assert((mode == GU_FLAT || mode == GU_SMOOTH) && "Invalid shade model");
 #endif
 
-	SceGupContext packet = guPacket();
-	sceGupShadeModel(&packet, mode);
-	gu_list->current = packet.current;
+	sceGupShadeModel(&gu_ctx->packet, mode);
 }

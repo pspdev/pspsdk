@@ -17,6 +17,6 @@ void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const v
 	assert(prim >= GU_POINTS && prim <= GU_SPRITES && "Invalid primitive type");
 #endif
 
-	pspGupWriteDrawArray(&gu_list->current, prim, vtype, count, indices, vertices);
+	sceGupDrawArray(&gu_ctx->packet, prim, vtype, count, indices, vertices);
 	_sceGuUpdateStallAddr();
 }

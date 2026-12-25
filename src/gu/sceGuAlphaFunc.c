@@ -16,7 +16,5 @@ void sceGuAlphaFunc(int func, int value, int mask)
 	assert(func >= GU_NEVER && func <= GU_GEQUAL && "Invalid alpha function");
 #endif
 
-	SceGupContext packet = guPacket();
-	sceGupAlphaFunc(&packet, func, value, mask);
-	gu_list->current = packet.current;
+	sceGupAlphaFunc(&gu_ctx->packet, func, value, mask);
 }

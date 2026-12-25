@@ -10,14 +10,16 @@
 #define __guInternal_h__
 
 #include "pspgu.h"
+// The legacy sceGuStart API has no buffer size. Only libpspgu's own
+// translation units omit packet capacity checks. Public GUP stays bounded.
+#define PSPGUP_GU_INTERNAL
 #include "pspgup.h"
+#undef PSPGUP_GU_INTERNAL
 
 #ifdef GU_DEBUG
 #include <assert.h>
 #include <stdio.h>
 #endif
-
-#define GU_OBJECT_STACK_SIZE 32
 
 typedef struct
 {
@@ -32,33 +34,12 @@ typedef struct
 	int swapBuffersBehaviour;
 } GuSettings;
 
-typedef struct
+typedef struct GuContext
 {
-	unsigned int *start;
-	unsigned int *current;
-	int parent_context;
+	SceGupContext packet;
+	struct GuContext *parent;
+	int mode;
 	int active;
-} GuDisplayList;
-
-typedef struct
-{
-	GuDisplayList list;
-	int scissor_enable;
-	int scissor_start[2];
-	int scissor_end[2];
-	int near_plane;
-	int far_plane;
-	int depth_offset;
-	int fragment_2x;
-	int texture_function;
-	int texture_proj_map_mode;
-	int texture_map_mode;
-	int sprite_mode[4];
-	int draw_format;
-	unsigned int clear_color;
-	unsigned int clear_stencil;
-	unsigned int clear_depth;
-	int texture_mode;
 } GuContext;
 
 typedef struct
@@ -77,17 +58,13 @@ extern GuContext gu_contexts[3];
 extern int ge_list_executed[2];
 extern void *ge_edram_address;
 extern GuSettings gu_settings;
-extern GuDisplayList *gu_list;
-extern int gu_curr_context;
+extern GuContext *gu_ctx;
 extern int gu_init;
 extern int gu_first_start;
 extern int gu_display_on;
 extern int gu_call_mode;
 extern int gu_states;
 extern GuDrawBuffer gu_draw_buffer;
-
-extern unsigned int *gu_object_stack[];
-extern int gu_object_stack_depth;
 
 void callbackSig(int id, void *arg);
 void callbackFin(int id, void *arg);
@@ -107,11 +84,11 @@ typedef enum GECommand
 	/* Draw Spline surface */
 	SPLINE = 0x6,		
 	/* Bounding Box */
-	BOUNDING_BOX = 0x7, 
+	BOUNDING_BOX = PSP_GUP_BOUNDING_BOX,
 	/* Jump */
 	JUMP = PSP_GUP_JUMP,
 	/* Conditional Jump */
-	BJUMP = 0x9,		
+	BJUMP = PSP_GUP_BJUMP,
 	/* List Call */
 	CALL = 0xa,			
 	/* List Return */
@@ -221,13 +198,13 @@ typedef enum GECommand
 	/* Viewport Y scale */
 	VIEWPORT_Y_SCALE = 0x43,  
 	/* Viewport Z scale */
-	VIEWPORT_Z_SCALE = 0x44,  
+	VIEWPORT_Z_SCALE = PSP_GUP_VIEWPORT_Z_SCALE,
 	/* Viewport X center */
 	VIEWPORT_X_CENTER = 0x45, 
 	/* Viewport Y center */
 	VIEWPORT_Y_CENTER = 0x46, 
 	/* Viewport Z center */
-	VIEWPORT_Z_CENTER = 0x47, 
+	VIEWPORT_Z_CENTER = PSP_GUP_VIEWPORT_Z_CENTER,
 	/* Texture scale U */
 	TEX_SCALE_U = PSP_GUP_TEX_SCALE_U,
 	/* Texture scale V */
@@ -469,13 +446,13 @@ typedef enum GECommand
 	TEX_SIZE7 = 0xbf, 
 
 	/* Texture map mode */
-	TEX_MAP_MODE = 0xc0,	  
+	TEX_MAP_MODE = PSP_GUP_TEX_MAP_MODE,
 	/* Texture shade mapping */
-	TEX_SHADE_MAPPING = 0xc1, 
+	TEX_SHADE_MAPPING = PSP_GUP_TEX_SHADE_MAPPING,
 	/* Texture mode */
-	TEX_MODE = 0xc2,		  
+	TEX_MODE = PSP_GUP_TEX_MODE,
 	/* Texture format */
-	TEX_FORMAT = 0xc3,		  
+	TEX_FORMAT = PSP_GUP_TEX_FORMAT,
 	/* Load CLUT */
 	CLUT_LOAD = 0xc4,		  
 	/* CLUT format */
@@ -487,11 +464,11 @@ typedef enum GECommand
 	/* Texture level */
 	TEX_LEVEL = 0xc8,		  
 	/* Texture function */
-	TEX_FUNC = 0xc9,		  
+	TEX_FUNC = PSP_GUP_TEX_FUNC,
 	/* Texture environment color */
 	TEX_ENV_COLOR = 0xca,	  
 	/* Texture flush */
-	TEX_FLUSH = 0xcb,		  
+	TEX_FLUSH = PSP_GUP_TEX_FLUSH,
 	/* Texture sync */
 	TEX_SYNC = 0xcc,		  
 
@@ -514,9 +491,9 @@ typedef enum GECommand
 	SCISSOR2 = 0xd5,			
 
 	/* Minimum Z */
-	MIN_Z = 0xd6,		   
+	MIN_Z = PSP_GUP_MIN_Z,
 	/* Maximum Z */
-	MAX_Z = 0xd7,		   
+	MAX_Z = PSP_GUP_MAX_Z,
 	/* Color test */
 	COLOR_TEST = 0xd8,	   
 	/* Color reference */
@@ -602,17 +579,9 @@ typedef enum GECommand
 	VERTEX_WEIGHT_MATRIX_NORMALIZE = 0xff, 
 } GECommand;
 
-// sceGuStart has no size parameter. Adapt its cursor for one packet only.
-// The compiler can eliminate the capacity check for these fixed-size writes.
-static inline SceGupContext guPacket(void)
-{
-	SceGupContext packet = { gu_list->current, 0, INT_MAX };
-	return packet;
-}
-
 static inline void sendCommandi(GECommand cmd, int argument)
 {
-	*gu_list->current++ = pspGupCommand(cmd, argument);
+	pspGupEmit(&gu_ctx->packet, pspGupCommand(cmd, argument));
 }
 
 static inline void sendCommandf(GECommand cmd, float argument)
@@ -620,17 +589,15 @@ static inline void sendCommandf(GECommand cmd, float argument)
 	sendCommandi(cmd, pspGupFloat24(argument));
 }
 
-static inline int _sceGuUpdateStallAddr(void) {
-	if (gu_curr_context == GU_DIRECT) {
-		// Just if there are no objects in the stack (no guBeginObject)
-		if (!gu_object_stack_depth) {
-			int res;
-			res = sceGeListUpdateStallAddr(ge_list_executed[0], gu_list->current);
-			if (res < 0) {
-				return res;
-			}
-		}
-	} 
+static inline int _sceGuUpdateStallAddr(void)
+{
+	// GU_DIRECT is zero. Keep the GE stalled until all jumps are patched.
+	if ((gu_ctx->mode | gu_ctx->packet.objects.depth) == 0)
+	{
+		int res = sceGeListUpdateStallAddr(ge_list_executed[0], gu_ctx->packet.current);
+		if (res < 0)
+			return res;
+	}
 	return 0;
 }
 

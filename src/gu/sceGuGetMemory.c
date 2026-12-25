@@ -8,22 +8,11 @@
 
 #include "guInternal.h"
 
-#include <pspge.h>
-
 void *sceGuGetMemory(int size)
 {
-	// some kind of 4-byte alignment?
-	size += 3;
-	size += ((unsigned int)(size >> 31)) >> 30;
-	size = (size >> 2) << 2;
-
-	unsigned int* orig_ptr = gu_list->current;
-	unsigned int* new_ptr = (unsigned int*)(((unsigned int)orig_ptr) + size + 8);
-
-	pspGupWriteJump(orig_ptr, new_ptr);
-	gu_list->current = new_ptr;
-
+	if (size < 0)
+		return NULL;
+	void *data = sceGupGetMemory(&gu_ctx->packet, size);
 	_sceGuUpdateStallAddr();
-
-	return orig_ptr + 2;
+	return data;
 }

@@ -29,22 +29,22 @@ int sceGuStart(int ctype, void *list)
 
 	intr = sceKernelCpuSuspendIntr();
 
-	if (context->list.active)
+	if (context->active)
 	{
 		sceKernelCpuResumeIntr(intr);
 		return -1;
 	}
-	context->list.active = 1;
-	sceKernelCpuResumeIntr(intr);
+	context->active = 1;
 
 	if (ctype == GU_DIRECT)
 	{
-		int res;
-		res = sceGeListEnQueue(local_list, local_list, gu_settings.ge_callback_id, NULL);
+		// Keep the reservation, but never enqueue with interrupts suspended.
+		sceKernelCpuResumeIntr(intr);
+		int res = sceGeListEnQueue(local_list, local_list, gu_settings.ge_callback_id, NULL);
+		intr = sceKernelCpuSuspendIntr();
 		if (res < 0)
 		{
-			intr = sceKernelCpuSuspendIntr();
-			context->list.active = 0;
+			context->active = 0;
 			sceKernelCpuResumeIntr(intr);
 			return res;
 		}
@@ -52,13 +52,12 @@ int sceGuStart(int ctype, void *list)
 		gu_settings.signal_offset = 0;
 	}
 
-	// Publish the new list only after a successful enqueue.
-	intr = sceKernelCpuSuspendIntr();
-	context->list.start = local_list;
-	context->list.current = local_list;
-	context->list.parent_context = gu_curr_context;
-	gu_list = &context->list;
-	gu_curr_context = ctype;
+	// Recorded lists need only one critical section. Publish a direct
+	// list only after the enqueue succeeds.
+	pspGupStartList(&context->packet, local_list);
+	context->packet.state.draw_format = gu_draw_buffer.pixel_size;
+	context->parent = gu_ctx;
+	gu_ctx = context;
 	sceKernelCpuResumeIntr(intr);
 
 	if (gu_first_start)
@@ -81,8 +80,6 @@ int sceGuStart(int ctype, void *list)
 		gu_first_start = 0;
 	}
 
-	// A temporary draw format belongs only to the list that selected it.
-	context->draw_format = gu_draw_buffer.pixel_size;
 	if (ctype == GU_DIRECT && gu_draw_buffer.frame_width != 0)
 	{
 		sendCommandi(FRAMEBUF_PIX_FORMAT, ((unsigned int)gu_draw_buffer.pixel_size));

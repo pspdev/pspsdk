@@ -16,8 +16,5 @@ void sceGuTexProjMapMode(int mode)
 	assert((mode == GU_POSITION || mode == GU_UV || mode == GU_NORMALIZED_NORMAL || mode == GU_NORMAL) && "Invalid texture projection map mode");
 #endif
 
-	GuContext *context = &gu_contexts[gu_curr_context];
-
-	context->texture_proj_map_mode = ((mode & 0x03) << 8);
-	sendCommandi(TEX_MAP_MODE, ((mode & 0x03) << 8) | context->texture_map_mode);
+	sceGupTexProjMapMode(&gu_ctx->packet, mode);
 }

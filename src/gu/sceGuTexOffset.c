@@ -15,7 +15,5 @@ void sceGuTexOffset(float u, float v)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	SceGupContext packet = guPacket();
-	sceGupTexOffset(&packet, u, v);
-	gu_list->current = packet.current;
+	sceGupTexOffset(&gu_ctx->packet, u, v);
 }

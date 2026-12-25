@@ -15,8 +15,5 @@ void sceGuDepthOffset(unsigned int offset)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	GuContext* context = &gu_contexts[gu_curr_context];
-	context->depth_offset = offset;
-
-	sceGuDepthRange(context->near_plane,context->far_plane);
+	sceGupDepthOffset(&gu_ctx->packet, offset);
 }

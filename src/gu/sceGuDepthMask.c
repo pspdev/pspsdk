@@ -16,7 +16,5 @@ void sceGuDepthMask(int mask)
 	assert((mask == 0 || mask == 1) && "Invalid depth mask");
 #endif
 
-	SceGupContext packet = guPacket();
-	sceGupDepthMask(&packet, mask);
-	gu_list->current = packet.current;
+	sceGupDepthMask(&gu_ctx->packet, mask);
 }

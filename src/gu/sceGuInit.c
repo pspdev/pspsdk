@@ -240,11 +240,9 @@ static void sceGuResetGlobalVariables(void)
 
 	gu_init = 0;
 	gu_first_start = 0;
-	gu_curr_context = GU_DIRECT;
-	gu_list = NULL;
+	gu_ctx = &gu_contexts[GU_DIRECT];
 
 	gu_states = 0;
-	gu_object_stack_depth = 0;
 
 	gu_display_on = GU_DISPLAY_OFF;
 	gu_call_mode = GU_CALL_NORMAL;
@@ -260,32 +258,13 @@ static void sceGuResetGlobalVariables(void)
 
 	for (i = 0; i < 3; ++i)
 	{
-		GuContext* context = &gu_contexts[i];
+		GuContext *context = &gu_contexts[i];
 
-		context->list.active = 0;
-		context->scissor_enable = 0;
-		context->scissor_start[0] = 0;
-		context->scissor_start[1] = 0;
-		context->scissor_end[0] = 0;
-		context->scissor_end[1] = 0;
-
-		context->near_plane = 0;
-		context->far_plane = 1;
-
-		context->depth_offset = 0;
-		context->fragment_2x = 0;
-		context->texture_function = 0;
-		context->texture_proj_map_mode = 0;
-		context->texture_map_mode = 0;
-		context->sprite_mode[0] = 0;
-		context->sprite_mode[1] = 0;
-		context->sprite_mode[2] = 0;
-		context->sprite_mode[3] = 0;
-		context->draw_format = gu_draw_buffer.pixel_size;
-		context->clear_color = 0;
-		context->clear_stencil = 0;
-		context->clear_depth = 0xffff;
-		context->texture_mode = 0;
+		context->active = 0;
+		context->parent = NULL;
+		context->mode = i;
+		pspGupStartList(&context->packet, NULL);
+		pspGupResetState(&context->packet.state);
 	}
 
 	gu_settings.sig = NULL;

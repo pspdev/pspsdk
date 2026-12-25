@@ -18,21 +18,7 @@ void sceGuDrawArrayN(int primitive_type, int vertex_type, int vcount, int primco
 	assert(primitive_type >= GU_POINTS && primitive_type <= GU_TRIANGLE_FAN && "Invalid primitive type");
 #endif
 
-	if (vertex_type)
-		sendCommandi(VERTEX_TYPE, vertex_type);
-
-	if (indices)
-	{
-		sendCommandi(BASE, (((unsigned int)indices) >> 8) & 0xf0000);
-		sendCommandi(IADDR, (unsigned int)indices);
-	}
-
-	if (vertices)
-	{
-		sendCommandi(BASE, (((unsigned int)vertices) >> 8) & 0xf0000);
-		sendCommandi(VADDR, (unsigned int)vertices);
-	}
-
+	pspGupVertexData(&gu_ctx->packet, vertex_type, indices, vertices);
 	if (primcount > 0)
 	{
 		int i;

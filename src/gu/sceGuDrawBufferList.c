@@ -18,7 +18,7 @@ void sceGuDrawBufferList(int psm, void *fbp, int fbw)
 	assert(psm >= GU_PSM_5650 && psm <= GU_PSM_8888 && "Invalid pixel format");
 #endif
 
-	gu_contexts[gu_curr_context].draw_format = psm;
+	gu_ctx->packet.state.draw_format = psm;
 	sendCommandi(FRAMEBUF_PIX_FORMAT, psm);
 	sendCommandi(FRAME_BUF_PTR, (unsigned int)fbp);
 	sendCommandi(FRAME_BUF_WIDTH, ((((unsigned int)fbp) & 0xff000000) >> 8) | fbw);

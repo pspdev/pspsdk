@@ -17,7 +17,5 @@ void sceGuTexWrap(int u, int v)
 	assert((v == GU_CLAMP || v == GU_REPEAT) && "Invalid V wrap mode");
 #endif
 
-	SceGupContext packet = guPacket();
-	sceGupTexWrap(&packet, u, v);
-	gu_list->current = packet.current;
+	sceGupTexWrap(&gu_ctx->packet, u, v);
 }

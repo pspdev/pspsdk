@@ -15,5 +15,5 @@ void sceGuTexFlush(void)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandi(TEX_FLUSH, 0);
+	sceGupTexFlush(&gu_ctx->packet);
 }

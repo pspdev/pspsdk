@@ -17,7 +17,5 @@ void sceGuTexFunc(int tfx, int tcc)
 	assert(tcc >= GU_TCC_RGB && tcc <= GU_TCC_RGBA && "Invalid texture color component");
 #endif
 
-	GuContext *context = &gu_contexts[gu_curr_context];
-	context->texture_function = tfx | (tcc << 8);
-	sendCommandi(TEX_FUNC, context->texture_function | context->fragment_2x);
+	sceGupTexFunc(&gu_ctx->packet, tfx, tcc);
 }

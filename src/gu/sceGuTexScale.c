@@ -15,7 +15,5 @@ void sceGuTexScale(float u, float v)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	SceGupContext packet = guPacket();
-	sceGupTexScale(&packet, u, v);
-	gu_list->current = packet.current;
+	sceGupTexScale(&gu_ctx->packet, u, v);
 }

@@ -18,7 +18,7 @@ void sceGuScissor(int x, int y, int w, int h)
 	assert(x + w <= 1024 && y + h <= 1024 && "Scissor region too large");
 #endif
 
-	GuContext *context = &gu_contexts[gu_curr_context];
+	SceGupState *context = &gu_ctx->packet.state;
 
 	context->scissor_start[0] = x;
 	context->scissor_start[1] = y;

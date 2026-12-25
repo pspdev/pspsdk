@@ -20,11 +20,10 @@ int sceGuFinishId(unsigned int id)
 	int ret;
 	int intr;
 
-	switch (gu_curr_context)
+	switch (gu_ctx->mode)
 	{
 	case GU_DIRECT:
-		sendCommandi(FINISH, id & 0xffff);
-		sendCommandi(END, 0);
+		sceGupPutFinish(&gu_ctx->packet, id);
 		ret = _sceGuUpdateStallAddr();
 		if (ret < 0)
 		{
@@ -32,8 +31,7 @@ int sceGuFinishId(unsigned int id)
 		}
 		break;
 	case GU_SEND:
-		sendCommandi(FINISH, id & 0xffff);
-		sendCommandi(END, 0);
+		sceGupPutFinish(&gu_ctx->packet, id);
 		break;
 	case GU_CALL:
 		if (gu_call_mode == GU_CALL_SIGNAL)
@@ -43,20 +41,18 @@ int sceGuFinishId(unsigned int id)
 		}
 		else
 		{
-			sendCommandi(RET, 0);
+			sceGupPutRet(&gu_ctx->packet);
 		}
 		break;
 	default:
 		return SCE_DISPLAY_ERROR_ARGUMENT;
 	}
 
-	unsigned int size = ((unsigned int)gu_list->current) - ((unsigned int)gu_list->start);
+	int size = pspGupListSize(&gu_ctx->packet);
 
-	// go to parent list
 	intr = sceKernelCpuSuspendIntr();
-	gu_list->active = 0;
-	gu_curr_context = gu_list->parent_context;
-	gu_list = &gu_contexts[gu_curr_context].list;
+	gu_ctx->active = 0;
+	gu_ctx = gu_ctx->parent;
 	sceKernelCpuResumeIntr(intr);
 	return size;
 }

@@ -26,7 +26,7 @@ void sceGuDisable(int state)
 		break;
 	case GU_SCISSOR_TEST:
 	{
-		GuContext *context = &gu_contexts[gu_curr_context];
+		SceGupState *context = &gu_ctx->packet.state;
 		int orig = 0;
 		int end = ((gu_draw_buffer.height - 1) << 10) | (gu_draw_buffer.width - 1);
 		
@@ -93,7 +93,7 @@ void sceGuDisable(int state)
 		break;
 	case GU_FRAGMENT_2X:
 	{
-		GuContext *context = &gu_contexts[gu_curr_context];
+		SceGupState *context = &gu_ctx->packet.state;
 		context->fragment_2x = 0;
 		sendCommandi(TEX_FUNC, context->texture_function);
 	}

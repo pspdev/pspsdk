@@ -17,7 +17,7 @@ void sceGuClear(int flags)
 	assert((flags & ~(GU_COLOR_BUFFER_BIT | GU_STENCIL_BUFFER_BIT | GU_DEPTH_BUFFER_BIT | GU_FAST_CLEAR_BIT)) == 0 && "Invalid clear flags");
 #endif
 
-	GuContext *context = &gu_contexts[gu_curr_context];
+	SceGupState *context = &gu_ctx->packet.state;
 	/* The display size is not necessarily the size of the active draw target.
 	 * When scissoring is enabled, its end coordinates define the clear extent. */
 	int clear_width = context->scissor_enable ? context->scissor_end[0] + 1 : gu_draw_buffer.width;
