@@ -34,7 +34,6 @@ SAMPLES = \
 	gu/morphskin \
 	gu/ortho \
 	gu/pixelmask \
-	gu/powered-diffuse \
 	gu/reflection \
 	gu/rendertarget \
 	gu/scissor \
