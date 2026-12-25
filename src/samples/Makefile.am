@@ -22,6 +22,7 @@ SAMPLES = \
 	gu/clut \
 	gu/common \
 	gu/copy \
+	gu/depth-range \
 	gu/doublelist \
 	gu/cube \
 	gu/envmap \
