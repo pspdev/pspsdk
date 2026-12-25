@@ -28,8 +28,7 @@ void *sceGuGetMemory(int size)
 
 	gu_list->current = new_ptr;
 
-	if (!gu_curr_context)
-		sceGeListUpdateStallAddr(ge_list_executed[0],new_ptr);
+	_sceGuUpdateStallAddr();
 
 	return orig_ptr + 2;
 }
