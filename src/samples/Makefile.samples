@@ -29,7 +29,6 @@ SAMPLES = \
 	gu/morph \
 	gu/morphskin \
 	gu/mipmapping \
-	gu/object-underflow \
 	gu/ortho \
 	gu/pixelmask \
 	gu/reflection \
