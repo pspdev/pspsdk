@@ -29,6 +29,7 @@ SAMPLES = \
 	gu/integerdrawing \
 	gu/lights \
 	gu/lines \
+	gu/mipmap-bias \
 	gu/logic \
 	gu/morph \
 	gu/morphskin \
