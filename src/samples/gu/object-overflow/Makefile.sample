@@ -1,0 +1,13 @@
+TARGET = gu-object-overflow
+OBJS = main.o
+
+CFLAGS = -Wall -Wextra -Werror -O2
+LDFLAGS = -Wl,--wrap=gu_object_stack
+LIBS = -lpspgu
+BUILD_PRX = 1
+
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = GU Object stack overflow
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak

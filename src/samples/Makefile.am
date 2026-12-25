@@ -33,6 +33,7 @@ SAMPLES = \
 	gu/morph \
 	gu/morphskin \
 	gu/ortho \
+	gu/object-overflow \
 	gu/pixelmask \
 	gu/reflection \
 	gu/rendertarget \
