@@ -17,6 +17,7 @@ void sceGuTexFilter(int min, int mag)
 	assert(mag >= GU_NEAREST && mag <= GU_LINEAR && "Invalid magnification filter");
 #endif
 
-	int arg = min | (mag << 8);
-	sendCommandi(TEX_FILTER, arg);
+	SceGupContext packet = guPacket();
+	sceGupTexFilter(&packet, min, mag);
+	gu_list->current = packet.current;
 }

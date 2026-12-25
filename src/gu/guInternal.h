@@ -10,6 +10,7 @@
 #define __guInternal_h__
 
 #include "pspgu.h"
+#include "pspgup.h"
 
 #ifdef GU_DEBUG
 #include <assert.h>
@@ -96,11 +97,11 @@ typedef enum GECommand
 	/* No operation */
 	NOP = 0x0,			
 	/* Vertex data */
-	VADDR = 0x1,		
+	VADDR = PSP_GUP_VADDR,
 	/* Index data */
-	IADDR = 0x2,		
+	IADDR = PSP_GUP_IADDR,
 	/* Draw Primitive */
-	PRIM = 0x4,			
+	PRIM = PSP_GUP_PRIM,
 	/* Draw Bezier surface */
 	BEZIER = 0x5,		
 	/* Draw Spline surface */
@@ -108,23 +109,23 @@ typedef enum GECommand
 	/* Bounding Box */
 	BOUNDING_BOX = 0x7, 
 	/* Jump */
-	JUMP = 0x8,			
+	JUMP = PSP_GUP_JUMP,
 	/* Conditional Jump */
 	BJUMP = 0x9,		
 	/* List Call */
 	CALL = 0xa,			
 	/* List Return */
-	RET = 0xb,			
+	RET = PSP_GUP_RET,
 	/* End reading */
-	END = 0xc,			
+	END = PSP_GUP_END,
 	/* Signal interrupt */
 	SIGNAL = 0xe,		
 	/* Finish drawing */
-	FINISH = 0xf,		
+	FINISH = PSP_GUP_FINISH,
 	/* Address base */
-	BASE = 0x10,		
+	BASE = PSP_GUP_BASE,
 	/* Vertex type */
-	VERTEX_TYPE = 0x12, 
+	VERTEX_TYPE = PSP_GUP_VERTEX_TYPE,
 	/* Offset address */
 	OFFSET_ADDR = 0x13, 
 	/* Origin address */
@@ -228,20 +229,20 @@ typedef enum GECommand
 	/* Viewport Z center */
 	VIEWPORT_Z_CENTER = 0x47, 
 	/* Texture scale U */
-	TEX_SCALE_U = 0x48,		  
+	TEX_SCALE_U = PSP_GUP_TEX_SCALE_U,
 	/* Texture scale V */
-	TEX_SCALE_V = 0x49,		  
+	TEX_SCALE_V = PSP_GUP_TEX_SCALE_V,
 	/* Texture offset U */
-	TEX_OFFSET_U = 0x4a,	  
+	TEX_OFFSET_U = PSP_GUP_TEX_OFFSET_U,
 	/* Texture offset V */
-	TEX_OFFSET_V = 0x4b,	  
+	TEX_OFFSET_V = PSP_GUP_TEX_OFFSET_V,
 	/* Screen Offset X */
 	OFFSET_X = 0x4c,		  
 	/* Screen Offset Y */
 	OFFSET_Y = 0x4d,		  
 
 	/* Shade mode */
-	SHADE_MODE = 0x50,			   
+	SHADE_MODE = PSP_GUP_SHADE_MODE,
 	/* Normal reverse */
 	NORMAL_REVERSE = 0x51,		   
 	/* Material color */
@@ -480,9 +481,9 @@ typedef enum GECommand
 	/* CLUT format */
 	CLUT_FORMAT = 0xc5,		  
 	/* Texture filter */
-	TEX_FILTER = 0xc6,		  
+	TEX_FILTER = PSP_GUP_TEX_FILTER,
 	/* Texture wrap */
-	TEX_WRAP = 0xc7,		  
+	TEX_WRAP = PSP_GUP_TEX_WRAP,
 	/* Texture level */
 	TEX_LEVEL = 0xc8,		  
 	/* Texture function */
@@ -523,7 +524,7 @@ typedef enum GECommand
 	/* Color test mask */
 	COLOR_TESTMASK = 0xda, 
 	/* Alpha test */
-	ALPHA_TEST = 0xdb,	   
+	ALPHA_TEST = PSP_GUP_ALPHA_TEST,
 	/* Stencil test */
 	STENCIL_TEST = 0xdc,   
 	/* Stencil operation */
@@ -548,11 +549,11 @@ typedef enum GECommand
 	/* Logical operation */
 	LOGIC_OP = 0xe6,   
 	/* Z mask */
-	Z_MASK = 0xe7,	   
+	Z_MASK = PSP_GUP_Z_MASK,
 	/* Mask color */
-	MASK_COLOR = 0xe8, 
+	MASK_COLOR = PSP_GUP_MASK_COLOR,
 	/* Mask alpha */
-	MASK_ALPHA = 0xe9, 
+	MASK_ALPHA = PSP_GUP_MASK_ALPHA,
 
 	/* Transfer start */
 	TRANSFER_START = 0xea,		
@@ -601,21 +602,22 @@ typedef enum GECommand
 	VERTEX_WEIGHT_MATRIX_NORMALIZE = 0xff, 
 } GECommand;
 
+// sceGuStart has no size parameter. Adapt its cursor for one packet only.
+// The compiler can eliminate the capacity check for these fixed-size writes.
+static inline SceGupContext guPacket(void)
+{
+	SceGupContext packet = { gu_list->current, 0, INT_MAX };
+	return packet;
+}
+
 static inline void sendCommandi(GECommand cmd, int argument)
 {
-	*(gu_list->current++) = (cmd << 24) | (argument & 0xffffff);
+	*gu_list->current++ = pspGupCommand(cmd, argument);
 }
 
 static inline void sendCommandf(GECommand cmd, float argument)
 {
-	union
-	{
-		float f;
-		unsigned int i;
-	} t;
-	t.f = argument;
-
-	sendCommandi(cmd, t.i >> 8);
+	sendCommandi(cmd, pspGupFloat24(argument));
 }
 
 static inline int _sceGuUpdateStallAddr(void) {

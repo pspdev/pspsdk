@@ -20,12 +20,7 @@ void *sceGuGetMemory(int size)
 	unsigned int* orig_ptr = gu_list->current;
 	unsigned int* new_ptr = (unsigned int*)(((unsigned int)orig_ptr) + size + 8);
 
-	int lo = (8 << 24) | (((unsigned int)new_ptr) & 0xffffff);
-	int hi = (16 << 24) | ((((unsigned int)new_ptr) >> 8) & 0xf0000);
-
-	orig_ptr[0] = hi;
-	orig_ptr[1] = lo;
-
+	pspGupWriteJump(orig_ptr, new_ptr);
 	gu_list->current = new_ptr;
 
 	_sceGuUpdateStallAddr();
