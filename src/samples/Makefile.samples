@@ -30,7 +30,6 @@ SAMPLES = \
 	gu/morphskin \
 	gu/mipmapping \
 	gu/ortho \
-	gu/object-overflow \
 	gu/pixelmask \
 	gu/reflection \
 	gu/rendertarget \
