@@ -8,6 +8,7 @@
 
 #include "guInternal.h"
 
+#include <pspdisplay.h>
 #include <pspge.h>
 #include <pspuser.h>
 
@@ -19,22 +20,21 @@ int sceGuStart(int ctype, void *list)
 	assert((ctype == GU_DIRECT || ctype == GU_CALL || ctype == GU_SEND) && "Invalid context type");
 #endif
 
+	if (ctype != GU_DIRECT && ctype != GU_CALL && ctype != GU_SEND)
+		return SCE_DISPLAY_ERROR_ARGUMENT;
+
 	int intr;
 	GuContext *context = &gu_contexts[ctype];
 	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
 
 	intr = sceKernelCpuSuspendIntr();
 
-	// setup display list
-
-	context->list.start = local_list;
-	context->list.current = local_list;
-	context->list.parent_context = gu_curr_context;
-	gu_list = &context->list;
-
-	// store current context
-
-	gu_curr_context = ctype;
+	if (context->list.active)
+	{
+		sceKernelCpuResumeIntr(intr);
+		return -1;
+	}
+	context->list.active = 1;
 	sceKernelCpuResumeIntr(intr);
 
 	if (ctype == GU_DIRECT)
@@ -43,11 +43,23 @@ int sceGuStart(int ctype, void *list)
 		res = sceGeListEnQueue(local_list, local_list, gu_settings.ge_callback_id, NULL);
 		if (res < 0)
 		{
+			intr = sceKernelCpuSuspendIntr();
+			context->list.active = 0;
+			sceKernelCpuResumeIntr(intr);
 			return res;
 		}
 		ge_list_executed[0] = res;
 		gu_settings.signal_offset = 0;
 	}
+
+	// Publish the new list only after a successful enqueue.
+	intr = sceKernelCpuSuspendIntr();
+	context->list.start = local_list;
+	context->list.current = local_list;
+	context->list.parent_context = gu_curr_context;
+	gu_list = &context->list;
+	gu_curr_context = ctype;
+	sceKernelCpuResumeIntr(intr);
 
 	if (gu_first_start)
 	{

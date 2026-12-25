@@ -54,6 +54,7 @@ int sceGuFinishId(unsigned int id)
 
 	// go to parent list
 	intr = sceKernelCpuSuspendIntr();
+	gu_list->active = 0;
 	gu_curr_context = gu_list->parent_context;
 	gu_list = &gu_contexts[gu_curr_context].list;
 	sceKernelCpuResumeIntr(intr);

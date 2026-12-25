@@ -36,6 +36,7 @@ typedef struct
 	unsigned int *start;
 	unsigned int *current;
 	int parent_context;
+	int active;
 } GuDisplayList;
 
 typedef struct
