@@ -20,6 +20,7 @@ SAMPLES = \
 	gu/copy \
 	gu/cube \
 	gu/doublelist \
+	gu/display-state \
 	gu/envmap \
 	gu/font \
 	gu/integerdrawing \
