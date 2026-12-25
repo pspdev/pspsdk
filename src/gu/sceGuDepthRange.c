@@ -19,9 +19,7 @@ void sceGuDepthRange(int near, int far)
 
         GuContext *context = &gu_contexts[gu_curr_context];
 
-        unsigned int max = (unsigned int)near + (unsigned int)far;
-        int val = (int)((max >> 31) + max);
-        float z = (float)(val >> 1);
+        float z = ((float)near + (float)far) * 0.5f;
 
         context->near_plane = near;
         context->far_plane = far;
