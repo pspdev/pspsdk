@@ -69,6 +69,8 @@ int sceGuStart(int ctype, void *list)
 		gu_first_start = 0;
 	}
 
+	// A temporary draw format belongs only to the list that selected it.
+	context->draw_format = gu_draw_buffer.pixel_size;
 	if (ctype == GU_DIRECT && gu_draw_buffer.frame_width != 0)
 	{
 		sendCommandi(FRAMEBUF_PIX_FORMAT, ((unsigned int)gu_draw_buffer.pixel_size));

@@ -52,6 +52,7 @@ typedef struct
 	int texture_proj_map_mode;
 	int texture_map_mode;
 	int sprite_mode[4];
+	int draw_format;
 	unsigned int clear_color;
 	unsigned int clear_stencil;
 	unsigned int clear_depth;

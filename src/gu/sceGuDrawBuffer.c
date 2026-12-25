@@ -19,6 +19,7 @@ void sceGuDrawBuffer(int psm, void *fbp, int frame_width)
 	assert(psm >= GU_PSM_5650 && psm <= GU_PSM_8888 && "Invalid pixel format");
 #endif
 
+	gu_contexts[gu_curr_context].draw_format = psm;
 	gu_draw_buffer.pixel_size = psm;
 	gu_draw_buffer.frame_width = frame_width;
 	gu_draw_buffer.frame_buffer = fbp;

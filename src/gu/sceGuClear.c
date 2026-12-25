@@ -30,7 +30,7 @@ void sceGuClear(int flags)
 		u16 pad;
 	};
 
-	switch (gu_draw_buffer.pixel_size)
+	switch (context->draw_format)
 	{
 	case GU_PSM_5650:
 		filter = context->clear_color & 0xffffff;
@@ -73,7 +73,7 @@ void sceGuClear(int flags)
 		int i;
 		unsigned int blockWidth;
 		// Use blockWidth of 32 for 8888, 64 for other formats
-		blockWidth = gu_draw_buffer.pixel_size == GU_PSM_8888 ? 32 : 64;
+		blockWidth = context->draw_format == GU_PSM_8888 ? 32 : 64;
 		count = ((clear_width + blockWidth - 1) / blockWidth) * 2;
 		vertices = (struct Vertex *)sceGuGetMemory(count * sizeof(struct Vertex));
 		curr = vertices;
