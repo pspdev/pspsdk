@@ -20,10 +20,10 @@ int sceGuEndObject(void)
 
 	int res;
 
+	if (gu_object_stack_depth <= 0)
+		return (int)ERROR_NOT_FOUND;
+
 	gu_object_stack_depth--;
-	if (gu_object_stack_depth < 0) {
-		return -ERROR_NOT_FOUND;
-	}
 
 	unsigned int *current = gu_list->current;
 	gu_list->current = gu_object_stack[gu_object_stack_depth];
