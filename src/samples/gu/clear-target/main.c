@@ -124,6 +124,10 @@ static const ClearTest tests[] = {
     {"two regions fast",          CLEAR_TWO_REGIONS_FAST, 0,   0, 512, 512, 1, 0, GU_PSM_5650, 0},
 
     /* Color and stencil clear with a different pixel size and block width. */
+    /* Temporary 8888 targets must preserve stencil even with a 5650 LCD. */
+    {"normal list 8888",          CLEAR_NORMAL,           0,   0, 512, 512, 1, 0, GU_PSM_8888, 0},
+    {"fast list 8888",            CLEAR_FAST,            64,  32, 256, 128, 1, 0, GU_PSM_8888, 1},
+
     {"normal full 8888",          CLEAR_NORMAL,           0,   0, 512, 512, 1, 1, GU_PSM_8888, 0},
     {"fast full 8888",            CLEAR_FAST,             0,   0, 512, 512, 1, 1, GU_PSM_8888, 0},
     {"normal partial 8888",       CLEAR_NORMAL,          64,  32, 256, 128, 1, 1, GU_PSM_8888, 0},
