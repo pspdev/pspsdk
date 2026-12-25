@@ -32,6 +32,7 @@ SAMPLES = \
 	gu/logic \
 	gu/morph \
 	gu/morphskin \
+	gu/object-underflow \
 	gu/ortho \
 	gu/pixelmask \
 	gu/reflection \
