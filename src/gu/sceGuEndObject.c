@@ -18,13 +18,13 @@ int sceGuEndObject(void)
 	assert(gu_object_stack_depth > 0 && "Object stack underflow");
 #endif
 
-	int res;
-
 	if (gu_object_stack_depth > GU_OBJECT_STACK_SIZE)
 	{
 		gu_object_stack_depth--;
 		return -1;
 	}
+
+	int res;
 
 	gu_object_stack_depth--;
 	if (gu_object_stack_depth < 0) {
