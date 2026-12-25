@@ -566,7 +566,8 @@ static inline void sceGupBeginObject(SceGupContext *ctx, int vtype, int count,
                                     const void *indices, const void *vertices)
 {
 	SceGupObjectStack *objects = &ctx->objects;
-	if (objects->depth >= PSP_GUP_OBJECT_STACK_SIZE)
+	int depth = objects->depth;
+	if (depth >= PSP_GUP_OBJECT_STACK_SIZE)
 	{
 		// Balance excess begins without consuming a parent's patch.
 		objects->depth++;
@@ -576,7 +577,8 @@ static inline void sceGupBeginObject(SceGupContext *ctx, int vtype, int count,
 		return;
 	pspGupVertexData(ctx, vtype, indices, vertices);
 	*ctx->current++ = pspGupCommand(PSP_GUP_BOUNDING_BOX, count);
-	objects->patch[objects->depth++] = ctx->current;
+	objects->patch[depth] = ctx->current;
+	objects->depth = depth + 1;
 	*ctx->current++ = pspGupCommand(PSP_GUP_BASE, 0);
 	*ctx->current++ = pspGupCommand(PSP_GUP_BJUMP, 0);
 }
@@ -589,14 +591,15 @@ static inline int sceGupEndObject(SceGupContext *ctx)
 		return -1;
 	if (objects->depth <= 0)
 		return (int)0x80000025; // No matching begin.
-	if (--objects->depth >= PSP_GUP_OBJECT_STACK_SIZE)
+	int depth = --objects->depth;
+	if (depth >= PSP_GUP_OBJECT_STACK_SIZE)
 		return -1;
 
-	unsigned int *patch = objects->patch[objects->depth];
+	unsigned int *patch = objects->patch[depth];
 	uintptr_t target = (uintptr_t)ctx->current;
 	patch[0] = pspGupCommand(PSP_GUP_BASE, (target >> 8) & 0xf0000);
 	patch[1] = pspGupCommand(PSP_GUP_BJUMP, target);
-	return objects->depth;
+	return depth;
 }
 
 /** Emit a raw command with the low 24 bits of argument. Does not update tracked state. */
