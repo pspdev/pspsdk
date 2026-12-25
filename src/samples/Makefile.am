@@ -35,6 +35,7 @@ SAMPLES = \
 	gu/ortho \
 	gu/pixelmask \
 	gu/reflection \
+	gu/object-stall \
 	gu/rendertarget \
 	gu/scissor \
 	gu/shadowprojection \
