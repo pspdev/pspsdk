@@ -17,6 +17,13 @@ void sceGuBeginObject(int vertex_type, int count, const void *indices, const voi
 	assert(gu_object_stack_depth < GU_OBJECT_STACK_SIZE && "Object stack overflow");
 #endif
 
+	// Balance excess begins without emitting a jump or indexing past the stack.
+	if (gu_object_stack_depth >= GU_OBJECT_STACK_SIZE)
+	{
+		gu_object_stack_depth++;
+		return;
+	}
+
 	if (vertex_type)
 		sendCommandi(VERTEX_TYPE, vertex_type);
 

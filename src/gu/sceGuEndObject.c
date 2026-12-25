@@ -20,6 +20,12 @@ int sceGuEndObject(void)
 
 	int res;
 
+	if (gu_object_stack_depth > GU_OBJECT_STACK_SIZE)
+	{
+		gu_object_stack_depth--;
+		return -1;
+	}
+
 	gu_object_stack_depth--;
 	if (gu_object_stack_depth < 0) {
 		return -ERROR_NOT_FOUND;
