@@ -417,7 +417,7 @@ void sceGuDrawBufferList(int psm, void* fbp, int fbw);
   *   - GU_DISPLAY_OFF (0) - Turns display off
   *
   * @param state - Turn display on or off
-  * @return State of the display prior to this call
+  * @return The previous GU display state, GU_DISPLAY_ON (1) or GU_DISPLAY_OFF (0).
 **/
 int sceGuDisplay(int state);
 
