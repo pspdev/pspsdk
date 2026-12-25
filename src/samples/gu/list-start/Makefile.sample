@@ -1,0 +1,13 @@
+TARGET = gu-list-start
+OBJS = main.o
+
+CFLAGS = -Wall -Wextra -Werror -O2
+LDFLAGS = -Wl,--wrap=sceGeListEnQueue
+LIBS = -lpspgu
+BUILD_PRX = 1
+
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = GU Nested display lists
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak
