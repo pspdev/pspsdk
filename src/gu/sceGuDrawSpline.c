@@ -19,7 +19,6 @@ void sceGuDrawSpline(int vertex_type, int ucount, int vcount, int uedge, int ved
 	assert(vedge >= 0 && vedge <= 3 && "Invalid V edge");
 #endif
 
-	pspGupVertexData(&gu_ctx->packet, vertex_type, indices, vertices);
-	sendCommandi(SPLINE, (vedge << 18) | (uedge << 16) | (vcount << 8) | ucount);
+	sceGupDrawSpline(&gu_ctx->packet, vertex_type, ucount, vcount, uedge, vedge, indices, vertices);
 	_sceGuUpdateStallAddr();
 }

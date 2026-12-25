@@ -82,9 +82,8 @@ int sceGuStart(int ctype, void *list)
 
 	if (ctype == GU_DIRECT && gu_draw_buffer.frame_width != 0)
 	{
-		sendCommandi(FRAMEBUF_PIX_FORMAT, ((unsigned int)gu_draw_buffer.pixel_size));
-		sendCommandi(FRAME_BUF_PTR, ((unsigned int)gu_draw_buffer.frame_buffer));
-		sendCommandi(FRAME_BUF_WIDTH, ((((unsigned int)gu_draw_buffer.frame_buffer) & 0xff000000) >> 8) | gu_draw_buffer.frame_width);
+		sceGupDrawBufferList(&context->packet, gu_draw_buffer.pixel_size,
+		                     gu_draw_buffer.frame_buffer, gu_draw_buffer.frame_width);
 	}
 
 	return 0;

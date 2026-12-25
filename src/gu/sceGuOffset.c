@@ -17,6 +17,5 @@ void sceGuOffset(unsigned int x, unsigned int y)
 	assert(y < 4096 && "Y offset too large");
 #endif
 
-	sendCommandi(OFFSET_X, x << 4);
-	sendCommandi(OFFSET_Y, y << 4);
+	sceGupOffset(&gu_ctx->packet, x, y);
 }

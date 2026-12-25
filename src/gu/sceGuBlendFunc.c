@@ -18,7 +18,5 @@ void sceGuBlendFunc(int op, int src, int dest, unsigned int srcfix, unsigned int
 	assert(dest >= GU_OTHER_COLOR && dest <= GU_FIX && "Invalid destination blend factor");
 #endif
 
-	sendCommandi(BLEND_MODE, src | (dest << 4) | (op << 8));
-	sendCommandi(BLEND_FIXED_A, srcfix);
-	sendCommandi(BLEND_FIXED_B, destfix);
+	sceGupBlendFunc(&gu_ctx->packet, op, src, dest, srcfix, destfix);
 }

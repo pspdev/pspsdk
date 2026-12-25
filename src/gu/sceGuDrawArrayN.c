@@ -18,13 +18,6 @@ void sceGuDrawArrayN(int primitive_type, int vertex_type, int vcount, int primco
 	assert(primitive_type >= GU_POINTS && primitive_type <= GU_TRIANGLE_FAN && "Invalid primitive type");
 #endif
 
-	pspGupVertexData(&gu_ctx->packet, vertex_type, indices, vertices);
-	if (primcount > 0)
-	{
-		int i;
-		for (i = 0; i < primcount; i++)
-			sendCommandi(PRIM, (primitive_type << 16) | vcount);
-	}
-
+	sceGupDrawArrayN(&gu_ctx->packet, primitive_type, vertex_type, vcount, primcount, indices, vertices);
 	_sceGuUpdateStallAddr();
 }

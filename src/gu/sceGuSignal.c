@@ -17,14 +17,6 @@ void sceGuSignal(int mode, int id)
 	assert(id >= 0 && id <= 65535 && "Invalid signal ID, must be between 0 and 65535");
 #endif
 
-	sendCommandi(SIGNAL, ((mode & 0xff) << 16) | (id & 0xffff));
-	sendCommandi(END, 0);
-
-	if (mode == GU_SIGNAL_PAUSE)
-	{
-		sendCommandi(FINISH, 0);
-		sendCommandi(END, 0);
-	}
-
+	sceGupSignal(&gu_ctx->packet, mode, id);
 	_sceGuUpdateStallAddr();
 }

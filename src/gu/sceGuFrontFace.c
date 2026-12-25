@@ -16,5 +16,5 @@ void sceGuFrontFace(int order)
 	assert((order == GU_CW || order == GU_CCW) && "Invalid front face order");
 #endif
 
-	sendCommandi(CULL, order ? 0 : 1);
+	sceGupFrontFace(&gu_ctx->packet, order);
 }

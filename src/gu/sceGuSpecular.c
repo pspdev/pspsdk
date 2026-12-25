@@ -15,5 +15,5 @@ void sceGuSpecular(float power) // specular power
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandf(MATERIAL_SPECULAR_COEF, power);
+	sceGupSpecular(&gu_ctx->packet, power);
 }

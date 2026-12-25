@@ -16,5 +16,5 @@ void sceGuColorMaterial(int components)
 	assert((components >= 0) && ((components & ~(GU_AMBIENT | GU_DIFFUSE | GU_SPECULAR)) == 0) && "Invalid material components");
 #endif
 
-	sendCommandi(MATERIAL_COLOR, components);
+	sceGupColorMaterial(&gu_ctx->packet, components);
 }

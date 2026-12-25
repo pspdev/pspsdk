@@ -16,5 +16,5 @@ void sceGuLogicalOp(int op)
 	assert(op >= GU_CLEAR && op <= GU_SET && "Invalid logical operation");
 #endif
 
-	sendCommandi(LOGIC_OP, op & 0x0f);
+	sceGupLogicalOp(&gu_ctx->packet, op);
 }

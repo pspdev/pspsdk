@@ -36,8 +36,7 @@ int sceGuFinishId(unsigned int id)
 	case GU_CALL:
 		if (gu_call_mode == GU_CALL_SIGNAL)
 		{
-			sendCommandi(SIGNAL, 0x12 << 16);
-			sendCommandi(END, 0);
+			sceGupPutSignalRet(&gu_ctx->packet);
 		}
 		else
 		{

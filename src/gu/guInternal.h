@@ -80,9 +80,9 @@ typedef enum GECommand
 	/* Draw Primitive */
 	PRIM = PSP_GUP_PRIM,
 	/* Draw Bezier surface */
-	BEZIER = 0x5,		
+	BEZIER = PSP_GUP_BEZIER,
 	/* Draw Spline surface */
-	SPLINE = 0x6,		
+	SPLINE = PSP_GUP_SPLINE,
 	/* Bounding Box */
 	BOUNDING_BOX = PSP_GUP_BOUNDING_BOX,
 	/* Jump */
@@ -90,13 +90,13 @@ typedef enum GECommand
 	/* Conditional Jump */
 	BJUMP = PSP_GUP_BJUMP,
 	/* List Call */
-	CALL = 0xa,			
+	CALL = PSP_GUP_CALL,
 	/* List Return */
 	RET = PSP_GUP_RET,
 	/* End reading */
 	END = PSP_GUP_END,
 	/* Signal interrupt */
-	SIGNAL = 0xe,		
+	SIGNAL = PSP_GUP_SIGNAL,
 	/* Finish drawing */
 	FINISH = PSP_GUP_FINISH,
 	/* Address base */
@@ -108,53 +108,53 @@ typedef enum GECommand
 	/* Origin address */
 	ORIGIN = 0x14,		
 	/* Drawing region 1, origin */
-	REGION1 = 0x15,		
+	REGION1 = PSP_GUP_REGION1,
 	/* Drawing region 2, end */
-	REGION2 = 0x16,		
+	REGION2 = PSP_GUP_REGION2,
 
 	/* Lighting enable */
-	LIGHTING_ENABLE = 0x17,		
+	LIGHTING_ENABLE = PSP_GUP_LIGHTING_ENABLE,
 	/* Light 0 enable */
-	LIGHT_ENABLE0 = 0x18,		
+	LIGHT_ENABLE0 = PSP_GUP_LIGHT_ENABLE0,
 	/* Light 1 enable */
-	LIGHT_ENABLE1 = 0x19,		
+	LIGHT_ENABLE1 = PSP_GUP_LIGHT_ENABLE1,
 	/* Light 2 enable */
-	LIGHT_ENABLE2 = 0x1a,		
+	LIGHT_ENABLE2 = PSP_GUP_LIGHT_ENABLE2,
 	/* Light 3 enable */
-	LIGHT_ENABLE3 = 0x1b,		
+	LIGHT_ENABLE3 = PSP_GUP_LIGHT_ENABLE3,
 	/* Clipping enable */
-	DEPTH_CLIP_ENABLE = 0x1c,	
+	DEPTH_CLIP_ENABLE = PSP_GUP_DEPTH_CLIP_ENABLE,
 	/* Culling enable */
-	CULL_FACE_ENABLE = 0x1d,	
+	CULL_FACE_ENABLE = PSP_GUP_CULL_FACE_ENABLE,
 	/* Texture mapping enable */
-	TEXTURE_ENABLE = 0x1e,		
+	TEXTURE_ENABLE = PSP_GUP_TEXTURE_ENABLE,
 	/* Fog enable */
-	FOG_ENABLE = 0x1f,			
+	FOG_ENABLE = PSP_GUP_FOG_ENABLE,
 	/* Dithering enable */
-	DITHER_ENABLE = 0x20,		
+	DITHER_ENABLE = PSP_GUP_DITHER_ENABLE,
 	/* Alpha blending enable */
-	ALPHA_BLEND_ENABLE = 0x21,	
+	ALPHA_BLEND_ENABLE = PSP_GUP_ALPHA_BLEND_ENABLE,
 	/* Alpha testing enable */
-	ALPHA_TEST_ENABLE = 0x22,	
+	ALPHA_TEST_ENABLE = PSP_GUP_ALPHA_TEST_ENABLE,
 	/* Z testing enable */
-	Z_TEST_ENABLE = 0x23,		
+	Z_TEST_ENABLE = PSP_GUP_Z_TEST_ENABLE,
 	/* Stencil testing enable */
-	STENCIL_TEST_ENABLE = 0x24, 
+	STENCIL_TEST_ENABLE = PSP_GUP_STENCIL_TEST_ENABLE,
 	/* Anti-aliasing enable */
-	ANTI_ALIAS_ENABLE = 0x25,	
+	ANTI_ALIAS_ENABLE = PSP_GUP_ANTI_ALIAS_ENABLE,
 	/* Patch culling enable */
-	PATCH_CULL_ENABLE = 0x26,	
+	PATCH_CULL_ENABLE = PSP_GUP_PATCH_CULL_ENABLE,
 	/* Color testing enable */
-	COLOR_TEST_ENABLE = 0x27,	
+	COLOR_TEST_ENABLE = PSP_GUP_COLOR_TEST_ENABLE,
 	/* Logical operation enable */
-	LOGIC_OP_ENABLE = 0x28,		
+	LOGIC_OP_ENABLE = PSP_GUP_LOGIC_OP_ENABLE,
 
 	/* Bone matrix number */
-	BONE_MATRIX_NUMBER = 0x2a, 
+	BONE_MATRIX_NUMBER = PSP_GUP_BONE_MATRIX_NUMBER,
 	/* Bone matrix data */
-	BONE_MATRIX_DATA = 0x2b,   
+	BONE_MATRIX_DATA = PSP_GUP_BONE_MATRIX_DATA,
 	/* Morph weight 0 */
-	MORPH_WEIGHT0 = 0x2c,	   
+	MORPH_WEIGHT0 = PSP_GUP_MORPH_WEIGHT0,
 	/* Morph weight 1 */
 	MORPH_WEIGHT1 = 0x2d,	   
 	/* Morph weight 2 */
@@ -171,38 +171,38 @@ typedef enum GECommand
 	MORPH_WEIGHT7 = 0x33,	   
 
 	/* Patch division count */
-	PATCH_DIVISION = 0x36,		
+	PATCH_DIVISION = PSP_GUP_PATCH_DIVISION,
 	/* Patch primitive type */
-	PATCH_PRIMITIVE = 0x37,		
+	PATCH_PRIMITIVE = PSP_GUP_PATCH_PRIMITIVE,
 	/* Patch facing */
-	PATCH_FACING = 0x38,		
+	PATCH_FACING = PSP_GUP_PATCH_FACING,
 	/* World matrix number */
-	WORLD_MATRIX_NUMBER = 0x3a, 
+	WORLD_MATRIX_NUMBER = PSP_GUP_WORLD_MATRIX_NUMBER,
 	/* World matrix data */
-	WORLD_MATRIX_DATA = 0x3b,	
+	WORLD_MATRIX_DATA = PSP_GUP_WORLD_MATRIX_DATA,
 	/* View matrix number */
-	VIEW_MATRIX_NUMBER = 0x3c,	
+	VIEW_MATRIX_NUMBER = PSP_GUP_VIEW_MATRIX_NUMBER,
 	/* View matrix data */
-	VIEW_MATRIX_DATA = 0x3d,	
+	VIEW_MATRIX_DATA = PSP_GUP_VIEW_MATRIX_DATA,
 	/* Projection matrix number */
-	PROJ_MATRIX_NUMBER = 0x3e,	
+	PROJ_MATRIX_NUMBER = PSP_GUP_PROJ_MATRIX_NUMBER,
 	/* Projection matrix data */
-	PROJ_MATRIX_DATA = 0x3f,	
+	PROJ_MATRIX_DATA = PSP_GUP_PROJ_MATRIX_DATA,
 	/* Texture generation matrix number */
-	TGEN_MATRIX_NUMBER = 0x40,	
+	TGEN_MATRIX_NUMBER = PSP_GUP_TGEN_MATRIX_NUMBER,
 	/* Texture generation matrix data */
-	TGEN_MATRIX_DATA = 0x41,	
+	TGEN_MATRIX_DATA = PSP_GUP_TGEN_MATRIX_DATA,
 
 	/* Viewport X scale */
-	VIEWPORT_X_SCALE = 0x42,  
+	VIEWPORT_X_SCALE = PSP_GUP_VIEWPORT_X_SCALE,
 	/* Viewport Y scale */
-	VIEWPORT_Y_SCALE = 0x43,  
+	VIEWPORT_Y_SCALE = PSP_GUP_VIEWPORT_Y_SCALE,
 	/* Viewport Z scale */
 	VIEWPORT_Z_SCALE = PSP_GUP_VIEWPORT_Z_SCALE,
 	/* Viewport X center */
-	VIEWPORT_X_CENTER = 0x45, 
+	VIEWPORT_X_CENTER = PSP_GUP_VIEWPORT_X_CENTER,
 	/* Viewport Y center */
-	VIEWPORT_Y_CENTER = 0x46, 
+	VIEWPORT_Y_CENTER = PSP_GUP_VIEWPORT_Y_CENTER,
 	/* Viewport Z center */
 	VIEWPORT_Z_CENTER = PSP_GUP_VIEWPORT_Z_CENTER,
 	/* Texture scale U */
@@ -214,37 +214,37 @@ typedef enum GECommand
 	/* Texture offset V */
 	TEX_OFFSET_V = PSP_GUP_TEX_OFFSET_V,
 	/* Screen Offset X */
-	OFFSET_X = 0x4c,		  
+	OFFSET_X = PSP_GUP_OFFSET_X,
 	/* Screen Offset Y */
-	OFFSET_Y = 0x4d,		  
+	OFFSET_Y = PSP_GUP_OFFSET_Y,
 
 	/* Shade mode */
 	SHADE_MODE = PSP_GUP_SHADE_MODE,
 	/* Normal reverse */
-	NORMAL_REVERSE = 0x51,		   
+	NORMAL_REVERSE = PSP_GUP_NORMAL_REVERSE,
 	/* Material color */
-	MATERIAL_COLOR = 0x53,		   
+	MATERIAL_COLOR = PSP_GUP_MATERIAL_COLOR,
 	/* Material emissive */
-	MATERIAL_EMISSIVE = 0x54,	   
+	MATERIAL_EMISSIVE = PSP_GUP_MATERIAL_EMISSIVE,
 	/* Ambient color */
-	AMBIENT_COLOR = 0x55,		   
+	AMBIENT_COLOR = PSP_GUP_AMBIENT_COLOR,
 	/* Material diffuse */
-	MATERIAL_DIFFUSE = 0x56,	   
+	MATERIAL_DIFFUSE = PSP_GUP_MATERIAL_DIFFUSE,
 	/* Material specular */
-	MATERIAL_SPECULAR = 0x57,	   
+	MATERIAL_SPECULAR = PSP_GUP_MATERIAL_SPECULAR,
 	/* Ambient alpha */
-	AMBIENT_ALPHA = 0x58,		   
+	AMBIENT_ALPHA = PSP_GUP_AMBIENT_ALPHA,
 	/* Material specular coefficient */
-	MATERIAL_SPECULAR_COEF = 0x5b, 
+	MATERIAL_SPECULAR_COEF = PSP_GUP_MATERIAL_SPECULAR_COEF,
 	/* Ambient light color */
-	AMBIENT_LIGHT_COLOR = 0x5c,	   
+	AMBIENT_LIGHT_COLOR = PSP_GUP_AMBIENT_LIGHT_COLOR,
 	/* Ambient light alpha */
-	AMBIENT_LIGHT_ALPHA = 0x5d,	   
+	AMBIENT_LIGHT_ALPHA = PSP_GUP_AMBIENT_LIGHT_ALPHA,
 	/* Light mode */
-	LIGHT_MODE = 0x5e,			   
+	LIGHT_MODE = PSP_GUP_LIGHT_MODE,
 
 	/* Light type 0 */
-	LIGHT_TYPE0 = 0x5f, 
+	LIGHT_TYPE0 = PSP_GUP_LIGHT_TYPE0,
 	/* Light type 1 */
 	LIGHT_TYPE1 = 0x60, 
 	/* Light type 2 */
@@ -252,11 +252,11 @@ typedef enum GECommand
 	/* Light type 3 */
 	LIGHT_TYPE3 = 0x62, 
 	/* Light 0 X */
-	LIGHT0_X = 0x63,	
+	LIGHT0_X = PSP_GUP_LIGHT0_X,
 	/* Light 0 Y */
-	LIGHT0_Y = 0x64,	
+	LIGHT0_Y = PSP_GUP_LIGHT0_Y,
 	/* Light 0 Z */
-	LIGHT0_Z = 0x65,	
+	LIGHT0_Z = PSP_GUP_LIGHT0_Z,
 	/* Light 1 X */
 	LIGHT1_X = 0x66,	
 	/* Light 1 Y */
@@ -277,11 +277,11 @@ typedef enum GECommand
 	LIGHT3_Z = 0x6e,	
 
 	/* Light 0 direction X */
-	LIGHT0_DIRECTION_X = 0x6f, 
+	LIGHT0_DIRECTION_X = PSP_GUP_LIGHT0_DIRECTION_X,
 	/* Light 0 direction Y */
-	LIGHT0_DIRECTION_Y = 0x70, 
+	LIGHT0_DIRECTION_Y = PSP_GUP_LIGHT0_DIRECTION_Y,
 	/* Light 0 direction Z */
-	LIGHT0_DIRECTION_Z = 0x71, 
+	LIGHT0_DIRECTION_Z = PSP_GUP_LIGHT0_DIRECTION_Z,
 	/* Light 1 direction X */
 	LIGHT1_DIRECTION_X = 0x72, 
 	/* Light 1 direction Y */
@@ -302,11 +302,11 @@ typedef enum GECommand
 	LIGHT3_DIRECTION_Z = 0x7a, 
 
 	/* Light 0 constant attenuation */
-	LIGHT0_CONSTANT_ATTEN = 0x7b,  
+	LIGHT0_CONSTANT_ATTEN = PSP_GUP_LIGHT0_CONSTANT_ATTEN,
 	/* Light 0 linear attenuation */
-	LIGHT0_LINEAR_ATTEN = 0x7c,	   
+	LIGHT0_LINEAR_ATTEN = PSP_GUP_LIGHT0_LINEAR_ATTEN,
 	/* Light 0 quadratic attenuation */
-	LIGHT0_QUADRATIC_ATTEN = 0x7d, 
+	LIGHT0_QUADRATIC_ATTEN = PSP_GUP_LIGHT0_QUADRATIC_ATTEN,
 	/* Light 1 constant attenuation */
 	LIGHT1_CONSTANT_ATTEN = 0x7e,  
 	/* Light 1 linear attenuation */
@@ -327,7 +327,7 @@ typedef enum GECommand
 	LIGHT3_QUADRATIC_ATTEN = 0x86, 
 
 	/* Light 0 exponent attenuation */
-	LIGHT0_EXPONENT_ATTEN = 0x87, 
+	LIGHT0_EXPONENT_ATTEN = PSP_GUP_LIGHT0_EXPONENT_ATTEN,
 	/* Light 1 exponent attenuation */
 	LIGHT1_EXPONENT_ATTEN = 0x88, 
 	/* Light 2 exponent attenuation */
@@ -336,7 +336,7 @@ typedef enum GECommand
 	LIGHT3_EXPONENT_ATTEN = 0x8a, 
 
 	/* Light 0 cutoff attenuation */
-	LIGHT0_CUTOFF_ATTEN = 0x8b, 
+	LIGHT0_CUTOFF_ATTEN = PSP_GUP_LIGHT0_CUTOFF_ATTEN,
 	/* Light 1 cutoff attenuation */
 	LIGHT1_CUTOFF_ATTEN = 0x8c, 
 	/* Light 2 cutoff attenuation */
@@ -345,11 +345,11 @@ typedef enum GECommand
 	LIGHT3_CUTOFF_ATTEN = 0x8e, 
 
 	/* Light 0 ambient */
-	LIGHT0_AMBIENT = 0x8f,	
+	LIGHT0_AMBIENT = PSP_GUP_LIGHT0_AMBIENT,
 	/* Light 0 diffuse */
-	LIGHT0_DIFFUSE = 0x90,	
+	LIGHT0_DIFFUSE = PSP_GUP_LIGHT0_DIFFUSE,
 	/* Light 0 specular */
-	LIGHT0_SPECULAR = 0x91, 
+	LIGHT0_SPECULAR = PSP_GUP_LIGHT0_SPECULAR,
 	/* Light 1 ambient */
 	LIGHT1_AMBIENT = 0x92,	
 	/* Light 1 diffuse */
@@ -370,19 +370,19 @@ typedef enum GECommand
 	LIGHT3_SPECULAR = 0x9a, 
 
 	/* Culling */
-	CULL = 0x9b, 
+	CULL = PSP_GUP_CULL,
 
 	/* Frame buffer pointer */
-	FRAME_BUF_PTR = 0x9c,	
+	FRAME_BUF_PTR = PSP_GUP_FRAME_BUF_PTR,
 	/* Frame buffer width */
-	FRAME_BUF_WIDTH = 0x9d, 
+	FRAME_BUF_WIDTH = PSP_GUP_FRAME_BUF_WIDTH,
 	/* Z buffer pointer */
-	Z_BUF_PTR = 0x9e,		
+	Z_BUF_PTR = PSP_GUP_Z_BUF_PTR,
 	/* Z buffer width */
-	Z_BUF_WIDTH = 0x9f,		
+	Z_BUF_WIDTH = PSP_GUP_Z_BUF_WIDTH,
 
 	/* Texture address 0 */
-	TEX_ADDR0 = 0xa0,	   
+	TEX_ADDR0 = PSP_GUP_TEX_ADDR0,
 	/* Texture address 1 */
 	TEX_ADDR1 = 0xa1,	   
 	/* Texture address 2 */
@@ -398,7 +398,7 @@ typedef enum GECommand
 	/* Texture address 7 */
 	TEX_ADDR7 = 0xa7,	   
 	/* Texture buffer width 0 */
-	TEX_BUF_WIDTH0 = 0xa8, 
+	TEX_BUF_WIDTH0 = PSP_GUP_TEX_BUF_WIDTH0,
 	/* Texture buffer width 1 */
 	TEX_BUF_WIDTH1 = 0xa9, 
 	/* Texture buffer width 2 */
@@ -415,21 +415,21 @@ typedef enum GECommand
 	TEX_BUF_WIDTH7 = 0xaf, 
 
 	/* CLUT buffer pointer */
-	CLUT_BUF_PTR = 0xb0,
+	CLUT_BUF_PTR = PSP_GUP_CLUT_BUF_PTR,
 	/* CLUT buffer width */
-	CLUT_BUF_WIDTH = 0xb1, 
+	CLUT_BUF_WIDTH = PSP_GUP_CLUT_BUF_WIDTH,
 
 	/* Transfer source */
-	TRANSFER_SRC = 0xb2,   
+	TRANSFER_SRC = PSP_GUP_TRANSFER_SRC,
 	/* Transfer source width */
-	TRANSFER_SRC_W = 0xb3, 
+	TRANSFER_SRC_W = PSP_GUP_TRANSFER_SRC_W,
 	/* Transfer destination */
-	TRANSFER_DST = 0xb4,   
+	TRANSFER_DST = PSP_GUP_TRANSFER_DST,
 	/* Transfer destination width */
-	TRANSFER_DST_W = 0xb5, 
+	TRANSFER_DST_W = PSP_GUP_TRANSFER_DST_W,
 
 	/* Texture size 0 */
-	TEX_SIZE0 = 0xb8, 
+	TEX_SIZE0 = PSP_GUP_TEX_SIZE0,
 	/* Texture size 1 */
 	TEX_SIZE1 = 0xb9, 
 	/* Texture size 2 */
@@ -454,77 +454,77 @@ typedef enum GECommand
 	/* Texture format */
 	TEX_FORMAT = PSP_GUP_TEX_FORMAT,
 	/* Load CLUT */
-	CLUT_LOAD = 0xc4,		  
+	CLUT_LOAD = PSP_GUP_CLUT_LOAD,
 	/* CLUT format */
-	CLUT_FORMAT = 0xc5,		  
+	CLUT_FORMAT = PSP_GUP_CLUT_FORMAT,
 	/* Texture filter */
 	TEX_FILTER = PSP_GUP_TEX_FILTER,
 	/* Texture wrap */
 	TEX_WRAP = PSP_GUP_TEX_WRAP,
 	/* Texture level */
-	TEX_LEVEL = 0xc8,		  
+	TEX_LEVEL = PSP_GUP_TEX_LEVEL,
 	/* Texture function */
 	TEX_FUNC = PSP_GUP_TEX_FUNC,
 	/* Texture environment color */
-	TEX_ENV_COLOR = 0xca,	  
+	TEX_ENV_COLOR = PSP_GUP_TEX_ENV_COLOR,
 	/* Texture flush */
 	TEX_FLUSH = PSP_GUP_TEX_FLUSH,
 	/* Texture sync */
-	TEX_SYNC = 0xcc,		  
+	TEX_SYNC = PSP_GUP_TEX_SYNC,
 
 	/* Fog 1 */
-	FOG1 = 0xcd,		  
+	FOG1 = PSP_GUP_FOG1,
 	/* Fog 2 */
-	FOG2 = 0xce,		  
+	FOG2 = PSP_GUP_FOG2,
 	/* Fog color */
-	FOG_COLOR = 0xcf,	  
+	FOG_COLOR = PSP_GUP_FOG_COLOR,
 	/* Texture LOD slope */
-	TEX_LOD_SLOPE = 0xd0, 
+	TEX_LOD_SLOPE = PSP_GUP_TEX_LOD_SLOPE,
 
 	/* Frame buffer pixel format */
-	FRAMEBUF_PIX_FORMAT = 0xd2, 
+	FRAMEBUF_PIX_FORMAT = PSP_GUP_FRAMEBUF_PIX_FORMAT,
 	/* Clear mode */
-	CLEAR_MODE = 0xd3,			
+	CLEAR_MODE = PSP_GUP_CLEAR_MODE,
 	/* Scissor 1 */
-	SCISSOR1 = 0xd4,			
+	SCISSOR1 = PSP_GUP_SCISSOR1,
 	/* Scissor 2 */
-	SCISSOR2 = 0xd5,			
+	SCISSOR2 = PSP_GUP_SCISSOR2,
 
 	/* Minimum Z */
 	MIN_Z = PSP_GUP_MIN_Z,
 	/* Maximum Z */
 	MAX_Z = PSP_GUP_MAX_Z,
 	/* Color test */
-	COLOR_TEST = 0xd8,	   
+	COLOR_TEST = PSP_GUP_COLOR_TEST,
 	/* Color reference */
-	COLOR_REF = 0xd9,	   
+	COLOR_REF = PSP_GUP_COLOR_REF,
 	/* Color test mask */
-	COLOR_TESTMASK = 0xda, 
+	COLOR_TESTMASK = PSP_GUP_COLOR_TESTMASK,
 	/* Alpha test */
 	ALPHA_TEST = PSP_GUP_ALPHA_TEST,
 	/* Stencil test */
-	STENCIL_TEST = 0xdc,   
+	STENCIL_TEST = PSP_GUP_STENCIL_TEST,
 	/* Stencil operation */
-	STENCIL_OP = 0xdd,	   
+	STENCIL_OP = PSP_GUP_STENCIL_OP,
 	/* Z test */
-	Z_TEST = 0xde,		   
+	Z_TEST = PSP_GUP_Z_TEST,
 	/* Blend mode */
-	BLEND_MODE = 0xdf,	   
+	BLEND_MODE = PSP_GUP_BLEND_MODE,
 	/* Blend fixed A */
-	BLEND_FIXED_A = 0xe0,  
+	BLEND_FIXED_A = PSP_GUP_BLEND_FIXED_A,
 	/* Blend fixed B */
-	BLEND_FIXED_B = 0xe1,  
+	BLEND_FIXED_B = PSP_GUP_BLEND_FIXED_B,
 	/* Dither 0 */
-	DITH0 = 0xe2,		   
+	DITH0 = PSP_GUP_DITH0,
 	/* Dither 1 */
-	DITH1 = 0xe3,		   
+	DITH1 = PSP_GUP_DITH1,
 	/* Dither 2 */
-	DITH2 = 0xe4,		   
+	DITH2 = PSP_GUP_DITH2,
 	/* Dither 3 */
-	DITH3 = 0xe5,		   
+	DITH3 = PSP_GUP_DITH3,
 
 	/* Logical operation */
-	LOGIC_OP = 0xe6,   
+	LOGIC_OP = PSP_GUP_LOGIC_OP,
 	/* Z mask */
 	Z_MASK = PSP_GUP_Z_MASK,
 	/* Mask color */
@@ -533,15 +533,15 @@ typedef enum GECommand
 	MASK_ALPHA = PSP_GUP_MASK_ALPHA,
 
 	/* Transfer start */
-	TRANSFER_START = 0xea,		
+	TRANSFER_START = PSP_GUP_TRANSFER_START,
 	/* Transfer source offset */
-	TRANSFER_SRC_OFFSET = 0xeb, 
+	TRANSFER_SRC_OFFSET = PSP_GUP_TRANSFER_SRC_OFFSET,
 	/* Transfer destination offset */
-	TRANSFER_DST_OFFSET = 0xec, 
+	TRANSFER_DST_OFFSET = PSP_GUP_TRANSFER_DST_OFFSET,
 	/* Transfer format */
 	TRANSFER_FORMAT = 0xed,		
 	/* Transfer size */
-	TRANSFER_SIZE = 0xee,		
+	TRANSFER_SIZE = PSP_GUP_TRANSFER_SIZE,
 
 	/* Transfer flip */
 	TRANSFER_FLIP = 0xef,				   
@@ -578,16 +578,6 @@ typedef enum GECommand
 	/* Vertex weight matrix normalize */
 	VERTEX_WEIGHT_MATRIX_NORMALIZE = 0xff, 
 } GECommand;
-
-static inline void sendCommandi(GECommand cmd, int argument)
-{
-	pspGupEmit(&gu_ctx->packet, pspGupCommand(cmd, argument));
-}
-
-static inline void sendCommandf(GECommand cmd, float argument)
-{
-	sendCommandi(cmd, pspGupFloat24(argument));
-}
 
 static inline int _sceGuUpdateStallAddr(void)
 {

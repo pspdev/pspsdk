@@ -16,5 +16,5 @@ void sceGuPatchFrontFace(unsigned int mode)
 	assert((mode == GU_CW || mode == GU_CCW) && "Invalid patch front face mode");
 #endif
 
-	sendCommandi(PATCH_FACING, mode);
+	sceGupPatchFrontFace(&gu_ctx->packet, mode);
 }

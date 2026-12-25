@@ -14,5 +14,5 @@ void sceGuSendCommandi(int cmd, int argument)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandi(cmd, argument);
+	sceGupSendCommandi(&gu_ctx->packet, cmd, argument);
 }

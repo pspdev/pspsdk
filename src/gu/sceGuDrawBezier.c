@@ -17,7 +17,6 @@ void sceGuDrawBezier(int vertex_type, int ucount, int vcount, const void *indice
 	assert(vcount > 1 && vcount <= 255 && (vcount % 3) == 1 && "Invalid V count, must be 3*N+1");
 #endif
 
-	pspGupVertexData(&gu_ctx->packet, vertex_type, indices, vertices);
-	sendCommandi(BEZIER, (vcount << 8) | ucount);
+	sceGupDrawBezier(&gu_ctx->packet, vertex_type, ucount, vcount, indices, vertices);
 	_sceGuUpdateStallAddr();
 }

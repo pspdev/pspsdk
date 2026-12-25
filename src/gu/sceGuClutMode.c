@@ -16,6 +16,5 @@ void sceGuClutMode(unsigned int cpsm, unsigned int shift, unsigned int mask, uns
 	assert(cpsm >= GU_PSM_5650 && cpsm <= GU_PSM_8888 && "Invalid CLUT pixel format");
 #endif
 
-	unsigned int argument = (cpsm) | (shift << 2) | (mask << 8) | (csa << 16);
-	sendCommandi(CLUT_FORMAT, argument);
+	sceGupClutMode(&gu_ctx->packet, cpsm, shift, mask, csa);
 }

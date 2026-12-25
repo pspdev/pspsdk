@@ -16,16 +16,5 @@ void sceGuPatchPrim(int prim)
 	assert((prim == GU_POINTS || prim == GU_LINE_STRIP || prim == GU_TRIANGLE_STRIP) && "Invalid patch primitive");
 #endif
 
-	switch (prim)
-	{
-	case GU_POINTS:
-		sendCommandi(PATCH_PRIMITIVE, 2);
-		break;
-	case GU_LINE_STRIP:
-		sendCommandi(PATCH_PRIMITIVE, 1);
-		break;
-	case GU_TRIANGLE_STRIP:
-		sendCommandi(PATCH_PRIMITIVE, 0);
-		break;
-	}
+	sceGupPatchPrim(&gu_ctx->packet, prim);
 }

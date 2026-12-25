@@ -16,5 +16,5 @@ void sceGuLightMode(int mode)
 	assert(mode >= GU_SINGLE_COLOR && mode <= GU_SEPARATE_SPECULAR_COLOR && "Invalid light mode");
 #endif
 
-	sendCommandi(LIGHT_MODE, mode);
+	sceGupLightMode(&gu_ctx->packet, mode);
 }
