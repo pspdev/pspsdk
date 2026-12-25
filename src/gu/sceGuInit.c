@@ -240,6 +240,8 @@ static void sceGuResetGlobalVariables(void)
 
 	gu_init = 0;
 	gu_first_start = 0;
+	gu_curr_context = GU_DIRECT;
+	gu_list = NULL;
 
 	gu_states = 0;
 	gu_object_stack_depth = 0;
@@ -260,6 +262,7 @@ static void sceGuResetGlobalVariables(void)
 	{
 		GuContext* context = &gu_contexts[i];
 
+		context->list.active = 0;
 		context->scissor_enable = 0;
 		context->scissor_start[0] = 0;
 		context->scissor_start[1] = 0;
