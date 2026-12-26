@@ -16,6 +16,5 @@ void sceGuAlphaFunc(int func, int value, int mask)
 	assert(func >= GU_NEVER && func <= GU_GEQUAL && "Invalid alpha function");
 #endif
 
-	int arg = func | ((value & 0xff) << 8) | ((mask & 0xff) << 16);
-	sendCommandi(ALPHA_TEST, arg);
+	sceGupAlphaFunc(&gu_ctx->packet, func, value, mask);
 }

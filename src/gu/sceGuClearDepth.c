@@ -16,6 +16,5 @@ void sceGuClearDepth(unsigned int depth)
 	assert(depth <= 65535 && "Invalid depth value");
 #endif
 
-	GuContext* context = &gu_contexts[gu_curr_context];
-	context->clear_depth = depth;
+	sceGupClearDepth(&gu_ctx->packet, depth);
 }

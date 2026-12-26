@@ -17,6 +17,5 @@ void sceGuTexFilter(int min, int mag)
 	assert(mag >= GU_NEAREST && mag <= GU_LINEAR && "Invalid magnification filter");
 #endif
 
-	int arg = min | (mag << 8);
-	sendCommandi(TEX_FILTER, arg);
+	sceGupTexFilter(&gu_ctx->packet, min, mag);
 }

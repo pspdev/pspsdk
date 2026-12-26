@@ -8,11 +8,6 @@
 
 #include "guInternal.h"
 
-static inline int getExp(int val)
-{
-	return 31 - __builtin_clz(val & 0x3FF);
-}
-
 void sceGuTexImage(int mipmap, int width, int height, int tbw, const void *tbp)
 {
 #ifdef GU_DEBUG
@@ -27,11 +22,5 @@ void sceGuTexImage(int mipmap, int width, int height, int tbw, const void *tbp)
 	assert((height & (height - 1)) == 0 && "Texture height must be power of 2");
 #endif
 
-	GECommand texAddr = (GECommand)(TEX_ADDR0 + mipmap);
-	GECommand texBufWidth = (GECommand)(TEX_BUF_WIDTH0 + mipmap);
-	GECommand texSize = (GECommand)(TEX_SIZE0 + mipmap);
-	sendCommandi(texAddr, ((unsigned int)tbp));
-	sendCommandi(texBufWidth, ((((unsigned int)tbp) >> 8) & 0x0f0000) | tbw);
-	sendCommandi(texSize, (getExp(height) << 8) | (getExp(width)));
-	sceGuTexFlush();
+	sceGupTexImage(&gu_ctx->packet, mipmap, width, height, tbw, tbp);
 }

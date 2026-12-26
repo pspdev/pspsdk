@@ -17,5 +17,5 @@ void sceGuPatchDivide(unsigned int ulevel, unsigned int vlevel)
 	assert(vlevel >= 1 && vlevel <= 64 && "Invalid V level - must be between 1 and 64");
 #endif
 
-	sendCommandi(PATCH_DIVISION, (vlevel << 8) | ulevel);
+	sceGupPatchDivide(&gu_ctx->packet, ulevel, vlevel);
 }

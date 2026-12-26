@@ -1,0 +1,613 @@
+/*
+ * PSP Software Development Kit - https://github.com/pspdev
+ * -----------------------------------------------------------------------
+ * Licensed under the BSD license, see LICENSE in PSPSDK root for details.
+ *
+ * Copyright (c) 2005 Jesper Svennevid
+ */
+
+#ifndef PSPGUCOMMON_H
+#define PSPGUCOMMON_H
+
+#include <psptypes.h>
+
+/* PI, float-sized */
+#define GU_PI			(3.141593f)
+
+/* Boolean values for convenience */
+#define GU_FALSE		(0)
+#define GU_TRUE			(1)
+
+/* Primitive types */
+#define GU_POINTS		(0)
+#define GU_LINES		(1)
+#define GU_LINE_STRIP		(2)
+#define GU_TRIANGLES		(3)
+#define GU_TRIANGLE_STRIP	(4)
+#define GU_TRIANGLE_FAN		(5)
+#define GU_SPRITES		(6)
+
+/* States */
+#define GU_ALPHA_TEST		(0)
+#define GU_DEPTH_TEST		(1)
+#define GU_SCISSOR_TEST		(2)
+#define GU_STENCIL_TEST		(3)
+#define GU_BLEND		(4)
+#define GU_CULL_FACE		(5)
+#define GU_DITHER		(6)
+#define GU_FOG			(7)
+#define GU_CLIP_PLANES		(8)
+#define GU_TEXTURE_2D		(9)
+#define GU_LIGHTING		(10)
+#define GU_LIGHT0		(11)
+#define GU_LIGHT1		(12)
+#define GU_LIGHT2		(13)
+#define GU_LIGHT3		(14)
+#define GU_LINE_SMOOTH		(15)
+#define GU_PATCH_CULL_FACE	(16)
+#define GU_COLOR_TEST		(17)
+#define GU_COLOR_LOGIC_OP	(18)
+#define GU_FACE_NORMAL_REVERSE	(19)
+#define GU_PATCH_FACE		(20)
+#define GU_FRAGMENT_2X		(21)
+#define GU_MAX_STATUS		(22)
+
+/* Matrix modes */
+#define GU_PROJECTION		(0)
+#define GU_VIEW			(1)
+#define GU_MODEL		(2)
+#define GU_TEXTURE		(3)
+
+/* Vertex Declarations Begin */
+#define GU_TEXTURE_SHIFT(n)	((n)<<0)
+#define GU_TEXTURE_8BIT		GU_TEXTURE_SHIFT(1)
+#define GU_TEXTURE_16BIT	GU_TEXTURE_SHIFT(2)
+#define GU_TEXTURE_32BITF	GU_TEXTURE_SHIFT(3)
+#define GU_TEXTURE_BITS		GU_TEXTURE_SHIFT(3)
+
+#define GU_COLOR_SHIFT(n)	((n)<<2)
+#define GU_COLOR_5650		GU_COLOR_SHIFT(4)
+#define GU_COLOR_5551		GU_COLOR_SHIFT(5)
+#define GU_COLOR_4444		GU_COLOR_SHIFT(6)
+#define GU_COLOR_8888		GU_COLOR_SHIFT(7)
+#define GU_COLOR_BITS		GU_COLOR_SHIFT(7)
+
+#define GU_NORMAL_SHIFT(n)	((n)<<5)
+#define GU_NORMAL_8BIT		GU_NORMAL_SHIFT(1)
+#define GU_NORMAL_16BIT		GU_NORMAL_SHIFT(2)
+#define GU_NORMAL_32BITF	GU_NORMAL_SHIFT(3)
+#define GU_NORMAL_BITS		GU_NORMAL_SHIFT(3)
+
+#define GU_VERTEX_SHIFT(n)	((n)<<7)
+#define GU_VERTEX_8BIT		GU_VERTEX_SHIFT(1)
+#define GU_VERTEX_16BIT		GU_VERTEX_SHIFT(2)
+#define GU_VERTEX_32BITF	GU_VERTEX_SHIFT(3)
+#define GU_VERTEX_BITS		GU_VERTEX_SHIFT(3)
+
+#define GU_WEIGHT_SHIFT(n)	((n)<<9)
+#define GU_WEIGHT_8BIT		GU_WEIGHT_SHIFT(1)
+#define GU_WEIGHT_16BIT		GU_WEIGHT_SHIFT(2)
+#define GU_WEIGHT_32BITF	GU_WEIGHT_SHIFT(3)
+#define GU_WEIGHT_BITS		GU_WEIGHT_SHIFT(3)
+
+#define GU_INDEX_SHIFT(n)	((n)<<11)
+#define GU_INDEX_8BIT		GU_INDEX_SHIFT(1)
+#define GU_INDEX_16BIT		GU_INDEX_SHIFT(2)
+#define GU_INDEX_BITS		GU_INDEX_SHIFT(3)
+
+#define GU_WEIGHTS(n)		((((n)-1)&7)<<14)
+#define GU_WEIGHTS_BITS		GU_WEIGHTS(8)
+#define GU_VERTICES(n)		((((n)-1)&7)<<18)
+#define GU_VERTICES_BITS	GU_VERTICES(8)
+
+#define GU_TRANSFORM_SHIFT(n)	((n)<<23)
+#define GU_TRANSFORM_3D		GU_TRANSFORM_SHIFT(0)
+#define GU_TRANSFORM_2D		GU_TRANSFORM_SHIFT(1)
+#define GU_TRANSFORM_BITS	GU_TRANSFORM_SHIFT(1)
+/* Vertex Declarations End */
+
+/* display ON/OFF switch */
+#define GU_DISPLAY_OFF		0
+#define GU_DISPLAY_ON		1
+
+/* screen size */
+#define GU_SCR_WIDTH       480
+#define GU_SCR_HEIGHT      272
+#define GU_SCR_ASPECT      ((float)GU_SCR_WIDTH / (float)GU_SCR_HEIGHT)
+#define GU_SCR_OFFSETX     ((4096 - GU_SCR_WIDTH) / 2)
+#define GU_SCR_OFFSETY     ((4096 - GU_SCR_HEIGHT) / 2)
+
+/* Frame buffer */
+#define GU_VRAM_TOP        0x00000000
+#define GU_VRAM_WIDTH      512
+/* 16bit mode */
+#define GU_VRAM_BUFSIZE    (GU_VRAM_WIDTH*GU_SCR_HEIGHT*2)
+#define GU_VRAM_BP_0       (void *)(GU_VRAM_TOP)
+#define GU_VRAM_BP_1       (void *)(GU_VRAM_TOP+GU_VRAM_BUFSIZE)
+#define GU_VRAM_BP_2       (void *)(GU_VRAM_TOP+(GU_VRAM_BUFSIZE*2))
+/* 32bit mode */
+#define GU_VRAM_BUFSIZE32  (GU_VRAM_WIDTH*GU_SCR_HEIGHT*4)
+#define GU_VRAM_BP32_0     (void *)(GU_VRAM_TOP)
+#define GU_VRAM_BP32_1     (void *)(GU_VRAM_TOP+GU_VRAM_BUFSIZE32)
+#define GU_VRAM_BP32_2     (void *)(GU_VRAM_TOP+(GU_VRAM_BUFSIZE32*2))
+
+/* Pixel Formats */
+#define GU_PSM_5650		(0) /* Display, Texture, Palette */
+#define GU_PSM_5551		(1) /* Display, Texture, Palette */
+#define GU_PSM_4444		(2) /* Display, Texture, Palette */
+#define GU_PSM_8888		(3) /* Display, Texture, Palette */
+#define GU_PSM_T4		(4) /* Texture */
+#define GU_PSM_T8		(5) /* Texture */
+#define GU_PSM_T16		(6) /* Texture */
+#define GU_PSM_T32		(7) /* Texture */
+#define GU_PSM_DXT1		(8) /* Texture */
+#define GU_PSM_DXT3		(9) /* Texture */
+#define GU_PSM_DXT5		(10) /* Texture */
+
+/* Spline Mode */
+#define GU_FILL_FILL	(0)
+#define GU_OPEN_FILL	(1)
+#define GU_FILL_OPEN	(2)
+#define GU_OPEN_OPEN	(3)
+
+/* Shading Model */
+#define GU_FLAT			(0)
+#define GU_SMOOTH		(1)
+
+/* Logical operation */
+#define GU_CLEAR		(0)
+#define GU_AND			(1)
+#define GU_AND_REVERSE		(2)
+#define GU_COPY			(3)
+#define GU_AND_INVERTED		(4)
+#define GU_NOOP			(5)
+#define GU_XOR			(6)
+#define GU_OR			(7)
+#define GU_NOR			(8)
+#define GU_EQUIV		(9)
+#define GU_INVERTED		(10)
+#define GU_OR_REVERSE		(11)
+#define GU_COPY_INVERTED	(12)
+#define GU_OR_INVERTED		(13)
+#define GU_NAND			(14)
+#define GU_SET			(15)
+
+/* Texture Filter */
+#define GU_NEAREST		(0)
+#define GU_LINEAR		(1)
+#define GU_NEAREST_MIPMAP_NEAREST (4)
+#define GU_LINEAR_MIPMAP_NEAREST (5)
+#define GU_NEAREST_MIPMAP_LINEAR (6)
+#define GU_LINEAR_MIPMAP_LINEAR	(7)
+
+/* Texture Map Mode */
+#define GU_TEXTURE_COORDS	(0)
+#define GU_TEXTURE_MATRIX	(1)
+#define GU_ENVIRONMENT_MAP	(2)
+
+/* Texture Level Mode */
+#define GU_TEXTURE_AUTO		(0)
+#define GU_TEXTURE_CONST	(1)
+#define GU_TEXTURE_SLOPE	(2)
+
+/* Texture Projection Map Mode */
+#define GU_POSITION		(0)
+#define GU_UV			(1)
+#define GU_NORMALIZED_NORMAL	(2)
+#define GU_NORMAL		(3)
+
+/* Wrap Mode */
+#define GU_REPEAT		(0)
+#define GU_CLAMP		(1)
+
+/* Front Face Direction */
+#define GU_CW			(0)
+#define GU_CCW			(1)
+
+/* Test Function */
+#define GU_NEVER		(0)
+#define GU_ALWAYS		(1)
+#define GU_EQUAL		(2)
+#define GU_NOTEQUAL		(3)
+#define GU_LESS			(4)
+#define GU_LEQUAL		(5)
+#define GU_GREATER		(6)
+#define GU_GEQUAL		(7)
+
+/* Clear Buffer Mask */
+#define GU_COLOR_BUFFER_BIT	(1)
+#define GU_STENCIL_BUFFER_BIT	(2)
+#define GU_DEPTH_BUFFER_BIT	(4)
+#define GU_FAST_CLEAR_BIT	(16)
+
+/* Texture Effect */
+#define GU_TFX_MODULATE		(0)
+#define GU_TFX_DECAL		(1)
+#define GU_TFX_BLEND		(2)
+#define GU_TFX_REPLACE		(3)
+#define GU_TFX_ADD		(4)
+
+/* Texture Color Component */
+#define GU_TCC_RGB		(0)
+#define GU_TCC_RGBA		(1)
+
+/* Blending Op */
+#define GU_ADD			(0)
+#define GU_SUBTRACT		(1)
+#define GU_REVERSE_SUBTRACT	(2)
+#define GU_MIN			(3)
+#define GU_MAX			(4)
+#define GU_ABS			(5)
+
+/* Blending Factor */
+#define GU_OTHER_COLOR                (0)
+#define GU_ONE_MINUS_OTHER_COLOR      (1)
+#define GU_SRC_ALPHA                  (2)
+#define GU_ONE_MINUS_SRC_ALPHA        (3)
+#define GU_DST_ALPHA                  (4)
+#define GU_ONE_MINUS_DST_ALPHA        (5)
+#define GU_DOUBLE_SRC_ALPHA           (6)
+#define GU_ONE_MINUS_DOUBLE_SRC_ALPHA (7)
+#define GU_DOUBLE_DST_ALPHA           (8)
+#define GU_ONE_MINUS_DOUBLE_DST_ALPHA (9)
+#define GU_FIX                        (10) /* Note: behavior of 11-15 blend factors is identical to GU_FIX */
+#define GU_SRC_COLOR           (0) /* Deprecated */
+#define GU_ONE_MINUS_SRC_COLOR (1) /* Deprecated */
+#define GU_DST_COLOR           (0) /* Deprecated */
+#define GU_ONE_MINUS_DST_COLOR (1) /* Deprecated */
+
+/* Stencil Operations */
+#define GU_KEEP			(0)
+#define GU_ZERO			(1)
+#define GU_REPLACE		(2)
+#define GU_INVERT		(3)
+#define GU_INCR			(4)
+#define GU_DECR			(5)
+
+/* Light Components */
+#define GU_AMBIENT		(1)
+#define GU_DIFFUSE		(2)
+#define GU_SPECULAR		(4)
+#define GU_AMBIENT_AND_DIFFUSE	(GU_AMBIENT|GU_DIFFUSE)
+#define GU_DIFFUSE_AND_SPECULAR	(GU_DIFFUSE|GU_SPECULAR)
+#define GU_POWERED_DIFFUSE (8)
+
+/* Light modes */
+#define GU_SINGLE_COLOR		(0)
+#define GU_SEPARATE_SPECULAR_COLOR (1)
+
+/* Light Type */
+#define GU_DIRECTIONAL		(0)
+#define GU_POINTLIGHT		(1)
+#define GU_SPOTLIGHT		(2)
+
+/* Contexts */
+#define GU_DIRECT		(0)
+#define GU_CALL			(1)
+#define GU_SEND			(2)
+
+/* List Queue */
+#define GU_TAIL			(0)
+#define GU_HEAD			(1)
+
+/* Sync behavior (mode) */
+#define GU_SYNC_FINISH	(0)
+#define GU_SYNC_SIGNAL	(1)
+#define GU_SYNC_DONE	(2)
+#define GU_SYNC_LIST	(3)
+#define GU_SYNC_SEND	(4)
+
+/* behavior (what) */
+#define GU_SYNC_WAIT	(0)
+#define GU_SYNC_NOWAIT	(1)
+
+/* Sync behavior (what) [see pspge.h] */
+#define GU_SYNC_WHAT_DONE (0)
+#define GU_SYNC_WHAT_QUEUED (1)
+#define GU_SYNC_WHAT_DRAW (2)
+#define GU_SYNC_WHAT_STALL (3)
+#define GU_SYNC_WHAT_CANCEL (4)
+
+/* Call mode */
+#define GU_CALL_NORMAL (0)
+#define GU_CALL_SIGNAL (1)
+
+/* Signal models */
+#define GU_SIGNAL_WAIT (1)
+#define GU_SIGNAL_NOWAIT (2)
+#define GU_SIGNAL_PAUSE (3)
+
+/* Signals */
+#define GU_CALLBACK_SIGNAL	(1)
+#define GU_CALLBACK_FINISH	(4)
+
+/* Signal behavior (deprecated) */
+#define GU_BEHAVIOR_SUSPEND (1)
+#define GU_BEHAVIOR_CONTINUE (2)
+
+/* Break mode */
+#define GU_BREAK_PAUSE (0)
+#define GU_BREAK_CANCEL (1)
+
+/* Color Macros, maps 8 bit unsigned channels into one 32-bit value */
+#define GU_ABGR(a,b,g,r)	(((a) << 24)|((b) << 16)|((g) << 8)|(r))
+#define GU_ARGB(a,r,g,b)	GU_ABGR((a),(b),(g),(r))
+#define GU_RGBA(r,g,b,a)	GU_ARGB((a),(r),(g),(b))
+
+/* Color Macro, maps floating point channels (0..1) into one 32-bit value */
+#define GU_COLOR(r,g,b,a)	GU_RGBA((u32)((r) * 255.0f),(u32)((g) * 255.0f),(u32)((b) * 255.0f),(u32)((a) * 255.0f))
+
+/** @cond INTERNAL */
+/* GE opcodes shared by the GU initialization list and GUP packet encoders. */
+enum
+{
+	PSP_GUP_NOP = 0x00,
+	PSP_GUP_VADDR = 0x01,
+	PSP_GUP_IADDR = 0x02,
+
+	PSP_GUP_PRIM = 0x04,
+	PSP_GUP_BEZIER = 0x05,
+	PSP_GUP_SPLINE = 0x06,
+	PSP_GUP_BOUNDING_BOX = 0x07,
+	PSP_GUP_JUMP = 0x08,
+	PSP_GUP_BJUMP = 0x09,
+	PSP_GUP_CALL = 0x0a,
+	PSP_GUP_RET = 0x0b,
+	PSP_GUP_END = 0x0c,
+
+	PSP_GUP_SIGNAL = 0x0e,
+	PSP_GUP_FINISH = 0x0f,
+
+	PSP_GUP_BASE = 0x10,
+
+	PSP_GUP_VERTEX_TYPE = 0x12,
+	PSP_GUP_OFFSET_ADDR = 0x13,
+	PSP_GUP_ORIGIN = 0x14,
+	PSP_GUP_REGION1 = 0x15,
+	PSP_GUP_REGION2 = 0x16,
+	PSP_GUP_LIGHTING_ENABLE = 0x17,
+	PSP_GUP_LIGHT_ENABLE0 = 0x18,
+	PSP_GUP_LIGHT_ENABLE1 = 0x19,
+	PSP_GUP_LIGHT_ENABLE2 = 0x1a,
+	PSP_GUP_LIGHT_ENABLE3 = 0x1b,
+	PSP_GUP_DEPTH_CLIP_ENABLE = 0x1c,
+	PSP_GUP_CULL_FACE_ENABLE = 0x1d,
+	PSP_GUP_TEXTURE_ENABLE = 0x1e,
+	PSP_GUP_FOG_ENABLE = 0x1f,
+
+	PSP_GUP_DITHER_ENABLE = 0x20,
+	PSP_GUP_ALPHA_BLEND_ENABLE = 0x21,
+	PSP_GUP_ALPHA_TEST_ENABLE = 0x22,
+	PSP_GUP_Z_TEST_ENABLE = 0x23,
+	PSP_GUP_STENCIL_TEST_ENABLE = 0x24,
+	PSP_GUP_ANTI_ALIAS_ENABLE = 0x25,
+	PSP_GUP_PATCH_CULL_ENABLE = 0x26,
+	PSP_GUP_COLOR_TEST_ENABLE = 0x27,
+	PSP_GUP_LOGIC_OP_ENABLE = 0x28,
+
+	PSP_GUP_BONE_MATRIX_NUMBER = 0x2a,
+	PSP_GUP_BONE_MATRIX_DATA = 0x2b,
+	PSP_GUP_MORPH_WEIGHT0 = 0x2c,
+	PSP_GUP_MORPH_WEIGHT1 = 0x2d,
+	PSP_GUP_MORPH_WEIGHT2 = 0x2e,
+	PSP_GUP_MORPH_WEIGHT3 = 0x2f,
+
+	PSP_GUP_MORPH_WEIGHT4 = 0x30,
+	PSP_GUP_MORPH_WEIGHT5 = 0x31,
+	PSP_GUP_MORPH_WEIGHT6 = 0x32,
+	PSP_GUP_MORPH_WEIGHT7 = 0x33,
+
+	PSP_GUP_PATCH_DIVISION = 0x36,
+	PSP_GUP_PATCH_PRIMITIVE = 0x37,
+	PSP_GUP_PATCH_FACING = 0x38,
+
+	PSP_GUP_WORLD_MATRIX_NUMBER = 0x3a,
+	PSP_GUP_WORLD_MATRIX_DATA = 0x3b,
+	PSP_GUP_VIEW_MATRIX_NUMBER = 0x3c,
+	PSP_GUP_VIEW_MATRIX_DATA = 0x3d,
+	PSP_GUP_PROJ_MATRIX_NUMBER = 0x3e,
+	PSP_GUP_PROJ_MATRIX_DATA = 0x3f,
+
+	PSP_GUP_TGEN_MATRIX_NUMBER = 0x40,
+	PSP_GUP_TGEN_MATRIX_DATA = 0x41,
+	PSP_GUP_VIEWPORT_X_SCALE = 0x42,
+	PSP_GUP_VIEWPORT_Y_SCALE = 0x43,
+	PSP_GUP_VIEWPORT_Z_SCALE = 0x44,
+	PSP_GUP_VIEWPORT_X_CENTER = 0x45,
+	PSP_GUP_VIEWPORT_Y_CENTER = 0x46,
+	PSP_GUP_VIEWPORT_Z_CENTER = 0x47,
+	PSP_GUP_TEX_SCALE_U = 0x48,
+	PSP_GUP_TEX_SCALE_V = 0x49,
+	PSP_GUP_TEX_OFFSET_U = 0x4a,
+	PSP_GUP_TEX_OFFSET_V = 0x4b,
+	PSP_GUP_OFFSET_X = 0x4c,
+	PSP_GUP_OFFSET_Y = 0x4d,
+
+	PSP_GUP_SHADE_MODE = 0x50,
+	PSP_GUP_NORMAL_REVERSE = 0x51,
+
+	PSP_GUP_MATERIAL_COLOR = 0x53,
+	PSP_GUP_MATERIAL_EMISSIVE = 0x54,
+	PSP_GUP_AMBIENT_COLOR = 0x55,
+	PSP_GUP_MATERIAL_DIFFUSE = 0x56,
+	PSP_GUP_MATERIAL_SPECULAR = 0x57,
+	PSP_GUP_AMBIENT_ALPHA = 0x58,
+
+	PSP_GUP_MATERIAL_SPECULAR_COEF = 0x5b,
+	PSP_GUP_AMBIENT_LIGHT_COLOR = 0x5c,
+	PSP_GUP_AMBIENT_LIGHT_ALPHA = 0x5d,
+	PSP_GUP_LIGHT_MODE = 0x5e,
+	PSP_GUP_LIGHT_TYPE0 = 0x5f,
+
+	PSP_GUP_LIGHT_TYPE1 = 0x60,
+	PSP_GUP_LIGHT_TYPE2 = 0x61,
+	PSP_GUP_LIGHT_TYPE3 = 0x62,
+	PSP_GUP_LIGHT0_X = 0x63,
+	PSP_GUP_LIGHT0_Y = 0x64,
+	PSP_GUP_LIGHT0_Z = 0x65,
+	PSP_GUP_LIGHT1_X = 0x66,
+	PSP_GUP_LIGHT1_Y = 0x67,
+	PSP_GUP_LIGHT1_Z = 0x68,
+	PSP_GUP_LIGHT2_X = 0x69,
+	PSP_GUP_LIGHT2_Y = 0x6a,
+	PSP_GUP_LIGHT2_Z = 0x6b,
+	PSP_GUP_LIGHT3_X = 0x6c,
+	PSP_GUP_LIGHT3_Y = 0x6d,
+	PSP_GUP_LIGHT3_Z = 0x6e,
+	PSP_GUP_LIGHT0_DIRECTION_X = 0x6f,
+
+	PSP_GUP_LIGHT0_DIRECTION_Y = 0x70,
+	PSP_GUP_LIGHT0_DIRECTION_Z = 0x71,
+	PSP_GUP_LIGHT1_DIRECTION_X = 0x72,
+	PSP_GUP_LIGHT1_DIRECTION_Y = 0x73,
+	PSP_GUP_LIGHT1_DIRECTION_Z = 0x74,
+	PSP_GUP_LIGHT2_DIRECTION_X = 0x75,
+	PSP_GUP_LIGHT2_DIRECTION_Y = 0x76,
+	PSP_GUP_LIGHT2_DIRECTION_Z = 0x77,
+	PSP_GUP_LIGHT3_DIRECTION_X = 0x78,
+	PSP_GUP_LIGHT3_DIRECTION_Y = 0x79,
+	PSP_GUP_LIGHT3_DIRECTION_Z = 0x7a,
+	PSP_GUP_LIGHT0_CONSTANT_ATTEN = 0x7b,
+	PSP_GUP_LIGHT0_LINEAR_ATTEN = 0x7c,
+	PSP_GUP_LIGHT0_QUADRATIC_ATTEN = 0x7d,
+	PSP_GUP_LIGHT1_CONSTANT_ATTEN = 0x7e,
+	PSP_GUP_LIGHT1_LINEAR_ATTEN = 0x7f,
+
+	PSP_GUP_LIGHT1_QUADRATIC_ATTEN = 0x80,
+	PSP_GUP_LIGHT2_CONSTANT_ATTEN = 0x81,
+	PSP_GUP_LIGHT2_LINEAR_ATTEN = 0x82,
+	PSP_GUP_LIGHT2_QUADRATIC_ATTEN = 0x83,
+	PSP_GUP_LIGHT3_CONSTANT_ATTEN = 0x84,
+	PSP_GUP_LIGHT3_LINEAR_ATTEN = 0x85,
+	PSP_GUP_LIGHT3_QUADRATIC_ATTEN = 0x86,
+	PSP_GUP_LIGHT0_EXPONENT_ATTEN = 0x87,
+	PSP_GUP_LIGHT1_EXPONENT_ATTEN = 0x88,
+	PSP_GUP_LIGHT2_EXPONENT_ATTEN = 0x89,
+	PSP_GUP_LIGHT3_EXPONENT_ATTEN = 0x8a,
+	PSP_GUP_LIGHT0_CUTOFF_ATTEN = 0x8b,
+	PSP_GUP_LIGHT1_CUTOFF_ATTEN = 0x8c,
+	PSP_GUP_LIGHT2_CUTOFF_ATTEN = 0x8d,
+	PSP_GUP_LIGHT3_CUTOFF_ATTEN = 0x8e,
+	PSP_GUP_LIGHT0_AMBIENT = 0x8f,
+
+	PSP_GUP_LIGHT0_DIFFUSE = 0x90,
+	PSP_GUP_LIGHT0_SPECULAR = 0x91,
+	PSP_GUP_LIGHT1_AMBIENT = 0x92,
+	PSP_GUP_LIGHT1_DIFFUSE = 0x93,
+	PSP_GUP_LIGHT1_SPECULAR = 0x94,
+	PSP_GUP_LIGHT2_AMBIENT = 0x95,
+	PSP_GUP_LIGHT2_DIFFUSE = 0x96,
+	PSP_GUP_LIGHT2_SPECULAR = 0x97,
+	PSP_GUP_LIGHT3_AMBIENT = 0x98,
+	PSP_GUP_LIGHT3_DIFFUSE = 0x99,
+	PSP_GUP_LIGHT3_SPECULAR = 0x9a,
+	PSP_GUP_CULL = 0x9b,
+	PSP_GUP_FRAME_BUF_PTR = 0x9c,
+	PSP_GUP_FRAME_BUF_WIDTH = 0x9d,
+	PSP_GUP_Z_BUF_PTR = 0x9e,
+	PSP_GUP_Z_BUF_WIDTH = 0x9f,
+
+	PSP_GUP_TEX_ADDR0 = 0xa0,
+	PSP_GUP_TEX_ADDR1 = 0xa1,
+	PSP_GUP_TEX_ADDR2 = 0xa2,
+	PSP_GUP_TEX_ADDR3 = 0xa3,
+	PSP_GUP_TEX_ADDR4 = 0xa4,
+	PSP_GUP_TEX_ADDR5 = 0xa5,
+	PSP_GUP_TEX_ADDR6 = 0xa6,
+	PSP_GUP_TEX_ADDR7 = 0xa7,
+	PSP_GUP_TEX_BUF_WIDTH0 = 0xa8,
+	PSP_GUP_TEX_BUF_WIDTH1 = 0xa9,
+	PSP_GUP_TEX_BUF_WIDTH2 = 0xaa,
+	PSP_GUP_TEX_BUF_WIDTH3 = 0xab,
+	PSP_GUP_TEX_BUF_WIDTH4 = 0xac,
+	PSP_GUP_TEX_BUF_WIDTH5 = 0xad,
+	PSP_GUP_TEX_BUF_WIDTH6 = 0xae,
+	PSP_GUP_TEX_BUF_WIDTH7 = 0xaf,
+
+	PSP_GUP_CLUT_BUF_PTR = 0xb0,
+	PSP_GUP_CLUT_BUF_WIDTH = 0xb1,
+	PSP_GUP_TRANSFER_SRC = 0xb2,
+	PSP_GUP_TRANSFER_SRC_W = 0xb3,
+	PSP_GUP_TRANSFER_DST = 0xb4,
+	PSP_GUP_TRANSFER_DST_W = 0xb5,
+
+	PSP_GUP_TEX_SIZE0 = 0xb8,
+	PSP_GUP_TEX_SIZE1 = 0xb9,
+	PSP_GUP_TEX_SIZE2 = 0xba,
+	PSP_GUP_TEX_SIZE3 = 0xbb,
+	PSP_GUP_TEX_SIZE4 = 0xbc,
+	PSP_GUP_TEX_SIZE5 = 0xbd,
+	PSP_GUP_TEX_SIZE6 = 0xbe,
+	PSP_GUP_TEX_SIZE7 = 0xbf,
+
+	PSP_GUP_TEX_MAP_MODE = 0xc0,
+	PSP_GUP_TEX_SHADE_MAPPING = 0xc1,
+	PSP_GUP_TEX_MODE = 0xc2,
+	PSP_GUP_TEX_FORMAT = 0xc3,
+	PSP_GUP_CLUT_LOAD = 0xc4,
+	PSP_GUP_CLUT_FORMAT = 0xc5,
+	PSP_GUP_TEX_FILTER = 0xc6,
+	PSP_GUP_TEX_WRAP = 0xc7,
+	PSP_GUP_TEX_LEVEL = 0xc8,
+	PSP_GUP_TEX_FUNC = 0xc9,
+	PSP_GUP_TEX_ENV_COLOR = 0xca,
+	PSP_GUP_TEX_FLUSH = 0xcb,
+	PSP_GUP_TEX_SYNC = 0xcc,
+	PSP_GUP_FOG1 = 0xcd,
+	PSP_GUP_FOG2 = 0xce,
+	PSP_GUP_FOG_COLOR = 0xcf,
+
+	PSP_GUP_TEX_LOD_SLOPE = 0xd0,
+
+	PSP_GUP_FRAMEBUF_PIX_FORMAT = 0xd2,
+	PSP_GUP_CLEAR_MODE = 0xd3,
+	PSP_GUP_SCISSOR1 = 0xd4,
+	PSP_GUP_SCISSOR2 = 0xd5,
+	PSP_GUP_MIN_Z = 0xd6,
+	PSP_GUP_MAX_Z = 0xd7,
+	PSP_GUP_COLOR_TEST = 0xd8,
+	PSP_GUP_COLOR_REF = 0xd9,
+	PSP_GUP_COLOR_TESTMASK = 0xda,
+	PSP_GUP_ALPHA_TEST = 0xdb,
+	PSP_GUP_STENCIL_TEST = 0xdc,
+	PSP_GUP_STENCIL_OP = 0xdd,
+	PSP_GUP_Z_TEST = 0xde,
+	PSP_GUP_BLEND_MODE = 0xdf,
+
+	PSP_GUP_BLEND_FIXED_A = 0xe0,
+	PSP_GUP_BLEND_FIXED_B = 0xe1,
+	PSP_GUP_DITH0 = 0xe2,
+	PSP_GUP_DITH1 = 0xe3,
+	PSP_GUP_DITH2 = 0xe4,
+	PSP_GUP_DITH3 = 0xe5,
+	PSP_GUP_LOGIC_OP = 0xe6,
+	PSP_GUP_Z_MASK = 0xe7,
+	PSP_GUP_MASK_COLOR = 0xe8,
+	PSP_GUP_MASK_ALPHA = 0xe9,
+	PSP_GUP_TRANSFER_START = 0xea,
+	PSP_GUP_TRANSFER_SRC_OFFSET = 0xeb,
+	PSP_GUP_TRANSFER_DST_OFFSET = 0xec,
+	PSP_GUP_TRANSFER_FORMAT = 0xed,
+	PSP_GUP_TRANSFER_SIZE = 0xee,
+	PSP_GUP_TRANSFER_FLIP = 0xef,
+
+	PSP_GUP_TRANSFER_OUT_SIZE = 0xf0,
+	PSP_GUP_TRANSFER_OUT_FORMAT = 0xf1,
+	PSP_GUP_VERTEX_WEIGHT = 0xf2,
+	PSP_GUP_VERTEX_WEIGHT_ADDR = 0xf3,
+	PSP_GUP_VERTEX_WEIGHT_SIZE = 0xf4,
+	PSP_GUP_VERTEX_WEIGHT_TYPE = 0xf5,
+	PSP_GUP_VERTEX_WEIGHT_MODEL = 0xf6,
+	PSP_GUP_VERTEX_WEIGHT_NORMALIZE = 0xf7,
+	PSP_GUP_VERTEX_WEIGHT_OFFSET = 0xf8,
+	PSP_GUP_VERTEX_WEIGHT_SCALE = 0xf9,
+	PSP_GUP_VERTEX_WEIGHT_MATRIX = 0xfa,
+	PSP_GUP_VERTEX_WEIGHT_MATRIX_ADDR = 0xfb,
+	PSP_GUP_VERTEX_WEIGHT_MATRIX_SIZE = 0xfc,
+	PSP_GUP_VERTEX_WEIGHT_MATRIX_TYPE = 0xfd,
+	PSP_GUP_VERTEX_WEIGHT_MATRIX_MODEL = 0xfe,
+	PSP_GUP_VERTEX_WEIGHT_MATRIX_NORMALIZE = 0xff,
+};
+/** @endcond */
+
+#endif

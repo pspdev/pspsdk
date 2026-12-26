@@ -15,24 +15,10 @@ int sceGuCallList(const void *list)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	int res;
-	unsigned int list_addr = (unsigned int)list;
-
 	if (gu_call_mode == GU_CALL_SIGNAL)
-	{
-		sendCommandi(SIGNAL, (0x11 << 16) | (list_addr >> 16));
-		sendCommandi(END, list_addr & 0xffff);
-	}
+		sceGupPutSignalCall(&gu_ctx->packet, list);
 	else
-	{
-		sendCommandi(BASE, (list_addr >> 8) & 0xf0000);
-		sendCommandi(CALL, list_addr);
-	}
+		sceGupPutCall(&gu_ctx->packet, list);
 
-	res = _sceGuUpdateStallAddr();
-	if (res < 0)
-	{
-		return res;
-	}
-	return 0;
+	return _sceGuUpdateStallAddr();
 }

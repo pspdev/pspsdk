@@ -17,21 +17,6 @@ void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const v
 	assert(prim >= GU_POINTS && prim <= GU_SPRITES && "Invalid primitive type");
 #endif
 
-  if (vtype)
-    sendCommandi(VERTEX_TYPE, vtype);
-
-  if (indices)
-  {
-    sendCommandi(BASE, (((unsigned int)indices) >> 8) & 0xf0000);
-    sendCommandi(IADDR, ((unsigned int)indices));
-  }
-
-  if (vertices)
-  {
-    sendCommandi(BASE, (((unsigned int)vertices) >> 8) & 0xf0000);
-    sendCommandi(VADDR, ((unsigned int)vertices));
-  }
-
-  sendCommandi(PRIM, (prim << 16) | count);
-  _sceGuUpdateStallAddr();
+	sceGupDrawArray(&gu_ctx->packet, prim, vtype, count, indices, vertices);
+	_sceGuUpdateStallAddr();
 }

@@ -15,6 +15,5 @@ void sceGuClearColor(unsigned int color)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	GuContext* context = &gu_contexts[gu_curr_context];
-	context->clear_color = color;
+	sceGupClearColor(&gu_ctx->packet, color);
 }

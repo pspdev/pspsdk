@@ -16,5 +16,5 @@ void sceGuMorphWeight(int index, float weight)
 	assert(index >= 0 && index <= 7 && "Invalid morph weight index");
 #endif
 
-	sendCommandf(MORPH_WEIGHT0 + index, weight);
+	sceGupMorphWeight(&gu_ctx->packet, index, weight);
 }

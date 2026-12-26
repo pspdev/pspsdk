@@ -17,26 +17,5 @@ void sceGuLightColor(int light, int component, unsigned int color)
 	assert(component >= GU_AMBIENT && component <= GU_DIFFUSE_AND_SPECULAR && "Invalid light component");
 #endif
 
-	int offset = light * 3;
-
-	switch (component)
-	{
-		case GU_AMBIENT: 
-			sendCommandi(LIGHT0_AMBIENT + offset, color); 
-			break;
-		case GU_DIFFUSE: 
-			sendCommandi(LIGHT0_DIFFUSE + offset, color); 
-			break;
-		case GU_SPECULAR: 
-			sendCommandi(LIGHT0_SPECULAR + offset, color); 
-			break;
-		case GU_AMBIENT_AND_DIFFUSE:
-			sendCommandi(LIGHT0_AMBIENT + offset, color); 
-			sendCommandi(LIGHT0_DIFFUSE + offset, color); 
-			break;
-		case GU_DIFFUSE_AND_SPECULAR:
-			sendCommandi(LIGHT0_DIFFUSE + offset, color); 
-			sendCommandi(LIGHT0_SPECULAR + offset, color); 
-			break;
-	}
+	sceGupLightColor(&gu_ctx->packet, light, component, color);
 }

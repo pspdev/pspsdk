@@ -18,6 +18,5 @@ void sceGuStencilFunc(int func, int ref, int mask)
 	assert(mask >= 0 && mask <= 255 && "Invalid stencil mask");
 #endif
 
-	int arg = func | ((ref & 0xff) << 8) | ((mask & 0xff) << 16);
-	sendCommandi(STENCIL_TEST, arg);
+	sceGupStencilFunc(&gu_ctx->packet, func, ref, mask);
 }

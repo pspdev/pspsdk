@@ -15,5 +15,5 @@ void sceGuTexSlope(float slope)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandf(TEX_LOD_SLOPE, slope);
+	sceGupTexSlope(&gu_ctx->packet, slope);
 }
