@@ -13,7 +13,7 @@ TESTS = $(check_PROGRAMS)
 test_unpack_pbp_SOURCES = test-unpack-pbp.c
 test_psp_prxgen_SOURCES = test-psp-prxgen.c
 test_pspgup_SOURCES = test-pspgup.c
-test_pspgup_CPPFLAGS = -I$(top_srcdir)/src/gu -isystem $(top_srcdir)/src/base -isystem $(top_srcdir)/src/ge
+test_pspgup_CPPFLAGS = -I$(top_srcdir)/src/gu -isystem $(top_srcdir)/src/base
 
 mksfo_SOURCES = mksfo.c
 

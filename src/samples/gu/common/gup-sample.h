@@ -11,6 +11,7 @@
 #include <pspctrl.h>
 #include <pspdebug.h>
 #include <pspdisplay.h>
+#include <pspgu.h>
 #include <pspgup.h>
 #include "callbacks.h"
 

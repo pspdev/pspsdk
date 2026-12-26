@@ -12,11 +12,8 @@
 #include <pspge.h>
 #include <pspdisplay.h>
 
-// Zero value
-#define ZV(command) (uint32_t)(command << 24 | 0x00000000)
-
-// Concrete value
-#define CV(command, value) (uint32_t)(command << 24 | value)
+// The initialization list writes a zero argument to each GE command.
+#define ZV(command) ((uint32_t)PSP_GUP_ ## command << 24)
 
 static unsigned int __attribute__((aligned(16))) ge_init_list[] = {
 	ZV(NOP),

@@ -10,7 +10,7 @@ CPPFLAGS = -I$(top_srcdir)/src/base -I$(top_srcdir)/src/kernel -I$(top_srcdir)/s
 CFLAGS =  @PSPSDK_CFLAGS@
 
 libpspguincludedir = @PSPSDK_INCLUDEDIR@
-libpspguinclude_HEADERS = pspgu.h pspgup.h
+libpspguinclude_HEADERS = pspgucommon.h pspgu.h pspgup.h
 
 lib_LIBRARIES = libpspgu.a libpspgud.a
 
