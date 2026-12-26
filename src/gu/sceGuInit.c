@@ -263,8 +263,7 @@ static void sceGuResetGlobalVariables(void)
 		context->active = 0;
 		context->parent = NULL;
 		context->mode = i;
-		pspGupStartList(&context->packet, NULL);
-		pspGupResetState(&context->packet.state);
+		sceGupResetContext(&context->packet);
 	}
 
 	gu_settings.sig = NULL;
