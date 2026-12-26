@@ -26,6 +26,9 @@ SAMPLES = \
 	gu/cube \
 	gu/envmap \
 	gu/font \
+	gu/gup-basic \
+	gu/gup-performance \
+	gu/gup-sprites \
 	gu/integerdrawing \
 	gu/lights \
 	gu/lines \

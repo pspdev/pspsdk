@@ -1,0 +1,14 @@
+TARGET = gup-performance
+OBJS = main.o ../common/callbacks.o
+
+CFLAGS = -O2 -Wall
+LIBS = -lpspgu -lm
+
+BUILD_PRX = 1
+EXTRA_TARGETS = EBOOT.PBP
+PSP_EBOOT_TITLE = GUP - Performance
+
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak
+
+main.o: ../common/gup-sample.h ../common/callbacks.h
