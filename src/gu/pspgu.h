@@ -9,7 +9,7 @@
 #ifndef __pspgu_h__
 #define __pspgu_h__
 
-#include <pspgucommon.h>
+#include "pspgucommon.h"
 #include <pspge.h>
 
 /** @defgroup GU Graphics Utility Library

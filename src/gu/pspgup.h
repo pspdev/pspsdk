@@ -10,7 +10,7 @@
 #ifndef PSPGUP_H
 #define PSPGUP_H
 
-#include <pspgucommon.h>
+#include "pspgucommon.h"
 #include <stdint.h>
 #include <limits.h>
 
