@@ -14,7 +14,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        apk add build-base autoconf automake zlib-dev bash git
+        apk add build-base autoconf automake zlib-dev bash git cmake
 
     - uses: actions/checkout@v7
 
@@ -25,6 +25,17 @@ jobs:
         export PATH=$PATH:$PSPDEV/bin
         ./build-and-install.sh
         make -C tools check -j $(getconf _NPROCESSORS_ONLN)
+
+    - name: Test CMake PARAM.SFO generation
+      run: |
+        export PSPDEV=/usr/local/pspdev
+        export PATH=$PATH:$PSPDEV/bin
+        cmake -S tools/tests/param-sfo -B build/param-sfo -DCMAKE_TOOLCHAIN_FILE="$PSPDEV/psp/share/pspdev.cmake"
+        cmake --build build/param-sfo --parallel $(getconf _NPROCESSORS_ONLN)
+        tools/test-mksfoex --pbp build/param-sfo
+        cmake -DTEST_BINARY_DIR="$PWD/build/param-sfo-invalid" -P tools/tests/param-sfo/check-invalid.cmake
+        cmake -S src/samples/template/param_sfo -B build/param-sfo-sample -DCMAKE_TOOLCHAIN_FILE="$PSPDEV/psp/share/pspdev.cmake"
+        cmake --build build/param-sfo-sample --parallel $(getconf _NPROCESSORS_ONLN)
     
     - name: Get short SHA
       id: slug
