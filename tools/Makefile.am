@@ -8,10 +8,11 @@ bin2o_SOURCES = bin2o.c
 pack_pbp_SOURCES = pack-pbp.c
 unpack_pbp_SOURCES = unpack-pbp.c
 
-check_PROGRAMS = test-unpack-pbp test-psp-prxgen
+check_PROGRAMS = test-unpack-pbp test-psp-prxgen test-heap-size
 TESTS = $(check_PROGRAMS)
 test_unpack_pbp_SOURCES = test-unpack-pbp.c
 test_psp_prxgen_SOURCES = test-psp-prxgen.c
+test_heap_size_SOURCES = test-heap-size.c
 
 mksfo_SOURCES = mksfo.c
 
