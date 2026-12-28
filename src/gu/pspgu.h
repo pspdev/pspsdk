@@ -240,14 +240,39 @@ void sceGuSendCommandi(int cmd, int argument);
 void* sceGuGetMemory(int size);
 
 /**
-  * Start filling a new display-context
+  * Start recording a display list.
   *
-  * Contexts available are:
-  *   - GU_DIRECT - Rendering is performed as list is filled
-  *   - GU_CALL - List is setup to be called from the main list
-  *   - GU_SEND - List is buffered for a later call to sceGuSendList()
+  *   - GU_DIRECT - The GE executes the list as it is recorded.
+  *   - GU_CALL - Record a sublist for sceGuCallList().
+  *   - GU_SEND - Record a standalone list for sceGuSendList().
+  *   - GU_CALL_CACHED - Like GU_CALL, using the CPU data cache.
+  *   - GU_SEND_CACHED - Like GU_SEND, using the CPU data cache.
   *
-  * The previous context-type is stored so that it can be restored at sceGuFinish().
+  * Each mode has an independent context. Different modes can be nested.
+  * Starting an already active mode fails. Finishing restores the parent.
+  *
+  * The mode selects the RAM alias for commands and sceGuGetMemory().
+  * GU_DIRECT, GU_CALL and GU_SEND use uncached writes. For cached modes,
+  * write back the used bytes through the cached address after the last CPU
+  * write and before calling or sending the list. Neither sceGuFinish() nor
+  * sceGuFinishId() performs a writeback. Write back any externally allocated
+  * vertices and textures separately if the CPU modified them through the cache.
+  *
+  * Wait for GE completion before reusing a list. Use dedicated 64-byte cache
+  * lines and write back and invalidate them before switching to uncached use.
+  *
+  * @code
+  * static unsigned int __attribute__((aligned(64))) list[256];
+  * if (sceGuStart(GU_SEND_CACHED, list) == 0) {
+  *     sceGuDepthMask(GU_TRUE);
+  *     int bytes = sceGuFinish();
+  *     if (bytes > 0) {
+  *         sceKernelDcacheWritebackRange(list, bytes);
+  *         if (sceGuSendList(GU_TAIL, list, NULL) == 0)
+  *             sceGuSync(GU_SYNC_SEND, GU_SYNC_WAIT);
+  *     }
+  * }
+  * @endcode
   *
   * @param ctype - Context Type
   * @param list - Pointer to display-list (16 byte aligned)
@@ -266,7 +291,7 @@ int sceGuStart(int ctype, void* list);
   *
   * This also restores control back to whatever context that was active prior to this call.
   *
-  * @return Size of finished display list
+  * @return Size of the finished display list in bytes, or a negative error code
 **/
 int sceGuFinish(void);
 
@@ -279,12 +304,13 @@ int sceGuFinish(void);
   * context-type.
   *
   * @param id - Finish callback id (16-bit)
-  * @return Size of finished display list
+  * @return Size of the finished display list in bytes, or a negative error code
 **/
 int sceGuFinishId(unsigned int id);
 
 /**
-  * Call previously generated display-list
+  * Call a previously recorded display list. Write back GU_CALL_CACHED lists
+  * before this call, as described in sceGuStart().
   *
   * @param list - Display list to call
   * @return 0 for success, < 0 for failure
@@ -307,7 +333,8 @@ void sceGuCallMode(int mode);
 int sceGuCheckList(void);
 
 /**
-  * Send a list to the GE directly
+  * Send a list to the GE directly. Write back GU_SEND_CACHED lists before
+  * this call, as described in sceGuStart().
   *
   * Available modes are:
   *   - GU_TAIL - Place list last in the queue, so it executes in-order

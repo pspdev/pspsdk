@@ -8,7 +8,7 @@
 
 #include "guInternal.h"
 
-GuContext gu_contexts[3];
+GuContext gu_contexts[GU_CONTEXT_COUNT];
 int ge_list_executed[2];
 void* ge_edram_address;
 GuSettings gu_settings;

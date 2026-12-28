@@ -17,15 +17,15 @@ int sceGuStart(int ctype, void *list)
 #ifdef GU_DEBUG
 	printf("sceGuStart(%d, %p);\n", ctype, list);
 	assert(gu_init && "GU not initialized");
-	assert((ctype == GU_DIRECT || ctype == GU_CALL || ctype == GU_SEND) && "Invalid context type");
+	assert((unsigned int)ctype < GU_CONTEXT_COUNT && "Invalid context type");
 #endif
 
-	if (ctype != GU_DIRECT && ctype != GU_CALL && ctype != GU_SEND)
+	if ((unsigned int)ctype >= GU_CONTEXT_COUNT)
 		return SCE_DISPLAY_ERROR_ARGUMENT;
 
 	int intr;
 	GuContext *context = &gu_contexts[ctype];
-	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
+	unsigned int *local_list = pspGupListAlias(list, ctype >= GU_CALL_CACHED);
 
 	intr = sceKernelCpuSuspendIntr();
 

@@ -34,8 +34,8 @@
  * in the caller, including scissor, texture modes and depth mapping.
  *
  * For streaming directly into a dedicated list, sceGupStartUncached uses
- * the same PSP RAM alias as sceGuStart. Write back and invalidate a cached
- * buffer before switching aliases. Never access it through both aliases
+ * the same RAM alias as GU_DIRECT, GU_CALL and GU_SEND. Write back and
+ * invalidate a cached buffer before switching aliases. Never use both aliases
  * concurrently. Use sceGupGetStartAddr for the matching submission address.
  *
  * Write back cached lists and referenced data before the GE reads them.
@@ -133,6 +133,14 @@ static inline void sceGupResetBBox(SceGupObjectStack *objects)
 }
 
 /** @cond INTERNAL */
+// Only change the PSP RAM alias bit. The caller owns cache maintenance.
+static inline unsigned int *pspGupListAlias(void *buffer, int cached)
+{
+	const uintptr_t uncached = 0x40000000u;
+	uintptr_t addr = (uintptr_t)buffer;
+	return (unsigned int *)(cached ? addr & ~uncached : addr | uncached);
+}
+
 // GU preserves rendering state between lists of the same mode.
 static inline void pspGupStartList(SceGupContext *ctx, unsigned int *buffer)
 {
@@ -178,7 +186,7 @@ static inline void sceGupStart(SceGupContext *ctx, void *buffer, int size)
  */
 static inline void sceGupStartUncached(SceGupContext *ctx, void *buffer, int size)
 {
-	void *alias = buffer ? (void *)((uintptr_t)buffer | 0x40000000u) : NULL;
+	void *alias = buffer ? pspGupListAlias(buffer, GU_FALSE) : NULL;
 	sceGupStart(ctx, alias, size);
 }
 

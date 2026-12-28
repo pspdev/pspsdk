@@ -285,6 +285,8 @@
 #define GU_DIRECT		(0)
 #define GU_CALL			(1)
 #define GU_SEND			(2)
+#define GU_CALL_CACHED		(3)
+#define GU_SEND_CACHED		(4)
 
 /* List Queue */
 #define GU_TAIL			(0)

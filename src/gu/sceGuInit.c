@@ -253,13 +253,14 @@ static void sceGuResetGlobalVariables(void)
 	gu_draw_buffer.width = GU_SCR_WIDTH;
 	gu_draw_buffer.height = GU_SCR_HEIGHT;
 
-	for (i = 0; i < 3; ++i)
+	for (i = 0; i < GU_CONTEXT_COUNT; ++i)
 	{
 		GuContext *context = &gu_contexts[i];
 
 		context->active = 0;
 		context->parent = NULL;
-		context->mode = i;
+		// Each mode owns its state, but cached lists use the same terminators.
+		context->mode = i == GU_CALL_CACHED ? GU_CALL : i == GU_SEND_CACHED ? GU_SEND : i;
 		sceGupResetContext(&context->packet);
 	}
 

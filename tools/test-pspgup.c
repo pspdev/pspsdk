@@ -208,10 +208,17 @@ static int check_cursor(void)
 	CHECK(sceGupGetMaxSize(&ctx) == 0 && sceGupEnd(&ctx) == -1);
 
 	// On the host, inspect the PSP alias without dereferencing it.
+	void *cached = (void *)0x08804000;
+	void *uncached = (void *)0x48804000;
+	CHECK(pspGupListAlias(cached, GU_TRUE) == cached);
+	CHECK(pspGupListAlias(uncached, GU_TRUE) == cached);
+	CHECK(pspGupListAlias(cached, GU_FALSE) == uncached);
+	CHECK(pspGupListAlias(uncached, GU_FALSE) == uncached);
+
 	sceGupStartUncached(&ctx, NULL, 64);
 	CHECK(sceGupEnd(&ctx) < 0);
-	sceGupStartUncached(&ctx, (void *)0x08804000, 64);
-	CHECK(sceGupGetStartAddr(&ctx) == (void *)0x48804000);
+	sceGupStartUncached(&ctx, cached, 64);
+	CHECK(sceGupGetStartAddr(&ctx) == uncached);
 	CHECK(sceGupGetCurrentAddr(&ctx) == sceGupGetStartAddr(&ctx));
 	CHECK(sceGupEnd(&ctx) == 0);
 

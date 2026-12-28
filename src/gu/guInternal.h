@@ -54,7 +54,8 @@ typedef struct
 	int height;
 } GuDrawBuffer;
 
-extern GuContext gu_contexts[3];
+#define GU_CONTEXT_COUNT (GU_SEND_CACHED + 1)
+extern GuContext gu_contexts[GU_CONTEXT_COUNT];
 extern int ge_list_executed[2];
 extern void *ge_edram_address;
 extern GuSettings gu_settings;
