@@ -24,12 +24,5 @@ void sceGuCopyImage(int psm, int sx, int sy, int width, int height, int srcw, vo
 	assert(dy >= 0 && dy < 1023 && "Invalid destination Y");
 #endif
 
-	sendCommandi(TRANSFER_SRC, ((unsigned int)src));
-	sendCommandi(TRANSFER_SRC_W, ((((unsigned int)src) & 0xff000000) >> 8) | srcw);
-	sendCommandi(TRANSFER_SRC_OFFSET, (sy << 10) | sx);
-	sendCommandi(TRANSFER_DST, ((unsigned int)dest));
-	sendCommandi(TRANSFER_DST_W, ((((unsigned int)dest) & 0xff000000) >> 8) | destw);
-	sendCommandi(TRANSFER_DST_OFFSET, (dy << 10) | dx);
-	sendCommandi(TRANSFER_SIZE, ((height - 1) << 10) | (width - 1));
-	sendCommandi(TRANSFER_START, (psm ^ 0x03) ? 0 : 1);
+	sceGupCopyImage(&gu_ctx->packet, psm, sx, sy, width, height, srcw, src, dx, dy, destw, dest);
 }

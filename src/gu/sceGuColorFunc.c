@@ -16,7 +16,5 @@ void sceGuColorFunc(int func, unsigned int color, unsigned int mask)
 	assert(func >= GU_NEVER && func <= GU_NOTEQUAL && "Invalid color function");
 #endif
 
-	sendCommandi(COLOR_TEST, func & 0x03);
-	sendCommandi(COLOR_REF, color);
-	sendCommandi(COLOR_TESTMASK, mask);
+	sceGupColorFunc(&gu_ctx->packet, func, color, mask);
 }

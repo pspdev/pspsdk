@@ -15,6 +15,5 @@ void sceGuAmbientColor(unsigned int color)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandi(AMBIENT_COLOR, color);
-	sendCommandi(AMBIENT_ALPHA, color >> 24);
+	sceGupAmbientColor(&gu_ctx->packet, color);
 }

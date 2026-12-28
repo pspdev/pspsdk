@@ -27,6 +27,9 @@ tools/test-psp-prxgen.trs
 tools/test-heap-size
 tools/test-heap-size.log
 tools/test-heap-size.trs
+tools/test-pspgup
+tools/test-pspgup.log
+tools/test-pspgup.trs
 tools/test-suite.log
 
 Makefile.in

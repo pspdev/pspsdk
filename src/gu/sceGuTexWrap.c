@@ -17,6 +17,5 @@ void sceGuTexWrap(int u, int v)
 	assert((v == GU_CLAMP || v == GU_REPEAT) && "Invalid V wrap mode");
 #endif
 
-	int arg = u | (v << 8);
-	sendCommandi(TEX_WRAP, arg);
+	sceGupTexWrap(&gu_ctx->packet, u, v);
 }

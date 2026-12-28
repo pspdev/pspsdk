@@ -16,5 +16,5 @@ void sceGuShadeModel(int mode)
 	assert((mode == GU_FLAT || mode == GU_SMOOTH) && "Invalid shade model");
 #endif
 
-	sendCommandi(SHADE_MODE, mode);
+	sceGupShadeModel(&gu_ctx->packet, mode);
 }

@@ -10,5 +10,5 @@
 
 int sceGuCheckList(void)
 {
-	return ((int)gu_list->current)-((int)gu_list->start);
+	return pspGupListSize(&gu_ctx->packet);
 }

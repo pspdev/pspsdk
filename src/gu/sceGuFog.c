@@ -18,12 +18,5 @@ void sceGuFog(float near, float far, unsigned int color)
 	assert(far <= 65535.0f && "Fog far value too large");
 #endif
 
-	float distance = far - near;
-
-	if (distance)
-		distance = 1.0f / distance;
-
-	sendCommandi(FOG_COLOR, color);
-	sendCommandf(FOG1, far);
-	sendCommandf(FOG2, distance);
+	sceGupFog(&gu_ctx->packet, near, far, color);
 }

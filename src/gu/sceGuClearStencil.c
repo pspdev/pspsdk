@@ -13,7 +13,7 @@ void sceGuClearStencil(unsigned int stencil)
 #ifdef GU_DEBUG
 	printf("sceGuClearStencil(%u);\n", stencil);
 	assert(gu_init && "GU not initialized");
-	switch (gu_contexts[gu_curr_context].draw_format)
+	switch (gu_ctx->packet.state.draw_format)
 	{
 	case GU_PSM_8888:
 		assert(stencil <= 255 && "Invalid stencil value for GU_PSM_8888");
@@ -33,6 +33,5 @@ void sceGuClearStencil(unsigned int stencil)
 	}
 #endif
 
-	GuContext* context = &gu_contexts[gu_curr_context];
-	context->clear_stencil = stencil;
+	sceGupClearStencil(&gu_ctx->packet, stencil);
 }

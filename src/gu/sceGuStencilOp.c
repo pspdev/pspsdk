@@ -18,6 +18,5 @@ void sceGuStencilOp(int fail, int zfail, int zpass)
 	assert(zpass >= GU_KEEP && zpass <= GU_DECR && "Invalid stencil zpass operation");
 #endif
 
-	int arg = fail | (zfail << 8) | (zpass << 16);
-	sendCommandi(STENCIL_OP, arg);
+	sceGupStencilOp(&gu_ctx->packet, fail, zfail, zpass);
 }

@@ -15,5 +15,5 @@ void sceGuTexSync()
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandi(TEX_SYNC, 0);
+	sceGupTexSync(&gu_ctx->packet);
 }

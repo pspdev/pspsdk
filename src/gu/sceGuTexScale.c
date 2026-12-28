@@ -15,6 +15,5 @@ void sceGuTexScale(float u, float v)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandf(TEX_SCALE_U, u);
-	sendCommandf(TEX_SCALE_V, v);
+	sceGupTexScale(&gu_ctx->packet, u, v);
 }

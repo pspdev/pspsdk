@@ -16,14 +16,5 @@ void sceGuTexLevelMode(unsigned int mode, float bias)
 	assert((mode == GU_TEXTURE_AUTO || mode == GU_TEXTURE_CONST || mode == GU_TEXTURE_SLOPE) && "Invalid texture level mode");
 #endif
 
-	// Clamp to the signed 4.4 range before converting to an integer.
-	int offset;
-	if (bias >= 7.9375f)
-		offset = 127;
-	else if (bias <= -8.0f)
-		offset = -128;
-	else
-		offset = (int)(bias * 16.0f);
-
-	sendCommandi(TEX_LEVEL, (((unsigned int)(offset)) << 16) | mode);
+	sceGupTexLevelMode(&gu_ctx->packet, mode, bias);
 }

@@ -15,9 +15,5 @@ void sceGuModelColor(unsigned int emissive, unsigned int ambient, unsigned int d
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandi(MATERIAL_EMISSIVE, emissive);
-	sendCommandi(MATERIAL_DIFFUSE, diffuse);
-	sendCommandi(AMBIENT_COLOR, ambient);
-	sendCommandi(AMBIENT_ALPHA, ambient >> 24);
-	sendCommandi(MATERIAL_SPECULAR, specular);
+	sceGupModelColor(&gu_ctx->packet, emissive, ambient, diffuse, specular);
 }
