@@ -16,8 +16,8 @@ PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER | THREAD_ATTR_VFPU);
 #define FRAMES 30
 #define FORMAT (GU_COLOR_8888 | GU_VERTEX_16BIT | GU_TRANSFORM_2D)
 
-enum { GU_LIST, GUP_CACHED, GUP_UNCACHED, MODES };
-static const char *names[] = {"sceGu", "sceGup cached", "sceGup uncached"};
+enum { GU_UNCACHED, GUP_UNCACHED, GU_CACHED, GUP_CACHED, MODES };
+static const char *names[] = {"sceGu uncached", "sceGup uncached", "sceGu cached", "sceGup cached"};
 
 typedef struct {
 	unsigned int color;
@@ -49,7 +49,7 @@ static void updateParticles(int count, float angle)
 	for (int i = 0; i < count; ++i) {
 		float x = orbit[i].x, y = orbit[i].y;
 		int px = 239 + 195 * (c * x - s * y);
-		int py = 107 + 67 * (s * x + c * y);
+		int py = 103 + 65 * (s * x + c * y);
 		int size = 2 + i % 3;
 		unsigned int color = colors[i % 5];
 		particles[i][0] = (Vertex){color, px, py, 0, 0};
@@ -61,24 +61,26 @@ static void updateParticles(int count, float angle)
 static int record(int mode, int count)
 {
 	void *list = packets[mode];
-	if (mode == GU_LIST) {
-		if (sceGuStart(GU_CALL, list) < 0)
+	int cached = mode == GU_CACHED || mode == GUP_CACHED;
+	int bytes;
+	if (mode == GU_UNCACHED || mode == GU_CACHED) {
+		if (sceGuStart(cached ? GU_CALL_CACHED : GU_CALL, list) < 0)
 			return -1;
 		for (int i = 0; i < count; ++i)
 			sceGuDrawArray(GU_SPRITES, FORMAT, 2, NULL, particles[i]);
-		return sceGuFinish();
+		bytes = sceGuFinish();
+	} else {
+		SceGupContext ctx;
+		if (cached)
+			sceGupStart(&ctx, list, sizeof(packets[mode]));
+		else
+			sceGupStartUncached(&ctx, list, sizeof(packets[mode]));
+		for (int i = 0; i < count; ++i)
+			sceGupDrawArray(&ctx, GU_SPRITES, FORMAT, 2, NULL, particles[i]);
+		sceGupPutRet(&ctx);
+		bytes = sceGupEnd(&ctx);
 	}
-
-	SceGupContext ctx;
-	if (mode == GUP_CACHED)
-		sceGupStart(&ctx, list, sizeof(packets[mode]));
-	else
-		sceGupStartUncached(&ctx, list, sizeof(packets[mode]));
-	for (int i = 0; i < count; ++i)
-		sceGupDrawArray(&ctx, GU_SPRITES, FORMAT, 2, NULL, particles[i]);
-	sceGupPutRet(&ctx);
-	int bytes = sceGupEnd(&ctx);
-	if (mode == GUP_CACHED && bytes > 0)
+	if (cached && bytes > 0)
 		sceKernelDcacheWritebackRange(list, bytes);
 	return bytes;
 }
@@ -93,20 +95,23 @@ static void overlay(const Timing times[], int mode, int count, int bytes, int pa
 	pspDebugScreenPrintf("03   LIST PERFORMANCE");
 	textAt(35, 2, WHITE);
 	pspDebugScreenPrintf("%4d draws   %5d bytes   %s", count, bytes, automatic ? "AUTO" : "HOLD");
-	textAt(2, 23, MUTED);
+	textAt(2, 22, MUTED);
 	pspDebugScreenPrintf("   Mode                Record us   Submit+wait us   FPS   Saved");
 	for (int i = 0; i < MODES; ++i) {
-		textAt(2, 25 + i * 2, i == mode ? ACCENT : WHITE);
+		textAt(2, 24 + i * 2, i == mode ? ACCENT : WHITE);
 		pspDebugScreenPrintf("%c  %-17s", i == mode ? '>' : ' ', names[i]);
 		if (!times[i].fps) {
 			pspDebugScreenPrintf("         --               --    --      --");
 			continue;
 		}
 		pspDebugScreenPrintf("%12u%17u%6u", times[i].cpu, times[i].submit, times[i].fps);
-		if (times[GU_LIST].cpu && i != GU_LIST)
-			pspDebugScreenPrintf("%7d%%", 100 - (int)(100 * times[i].cpu / times[GU_LIST].cpu));
+		if (i == GUP_UNCACHED || i == GUP_CACHED) {
+			unsigned int base = times[i == GUP_CACHED ? GU_CACHED : GU_UNCACHED].cpu;
+			if (base)
+				pspDebugScreenPrintf("%7d%%", 100 - (int)((100 * times[i].cpu + base / 2) / base));
+		}
 	}
-	textAt(2, 31, MUTED);
+	textAt(2, 32, MUTED);
 	pspDebugScreenPrintf("Left/Right Mode   Up/Down Count   Triangle Auto   X %s", paused ? "Resume" : "Pause");
 }
 
@@ -117,7 +122,7 @@ int main(void)
 	sceKernelDcacheWritebackInvalidateRange(packets, sizeof(packets));
 
 	makeSpiral();
-	int mode = GU_LIST, count = 2048, paused = 0, automatic = 1;
+	int mode = GU_UNCACHED, count = 2048, paused = 0, automatic = 1;
 	float angle = 0;
 	Timing times[MODES] = {0};
 	unsigned int cpu = 0, submit = 0, start = 0;
