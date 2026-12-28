@@ -735,6 +735,7 @@ int _execve(const char *name, char *const argv[], char *const env[])
 #endif
 
 #ifdef F__sbrk
+#include "heap_size.h"
 #define TO_KB(value) (value * 1024)
 void * _sbrk(ptrdiff_t incr)
 {
@@ -754,11 +755,10 @@ void * _sbrk(ptrdiff_t incr)
 		}
 
 		if ((int)heap_size < 0) {
-			heap_size = sceKernelMaxFreeMemSize();
-			if(&sce_newlib_heap_threshold_kb_size != NULL)
-				heap_size -= TO_KB(sce_newlib_heap_threshold_kb_size);
-			else
-				heap_size -= TO_KB(DEFAULT_HEAP_THRESHOLD_SIZE_KB);
+			unsigned int reserve_kb = DEFAULT_HEAP_THRESHOLD_SIZE_KB;
+			if (&sce_newlib_heap_threshold_kb_size != NULL)
+				reserve_kb = sce_newlib_heap_threshold_kb_size;
+			heap_size = automatic_heap_size(sceKernelMaxFreeMemSize(), reserve_kb);
 		}
 
 		if (heap_size != 0) {

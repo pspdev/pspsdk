@@ -97,6 +97,7 @@ libcglue_a_SOURCES = \
 	errno.c \
 	fdman.c \
 	glue.c \
+	heap_size.h \
 	init.c \
 	netdb.c \
 	pipe.c \
@@ -116,6 +117,8 @@ $(ERRNO_OBJS): errno.c
 
 $(FDMAN_OBJS): fdman.c
 	$(AM_V_CC)$(COMPILE) -DF_$* $< -c -o $@
+
+_sbrk.o: heap_size.h
 
 $(GLUE_OBJS): glue.c
 	$(AM_V_CC)$(COMPILE) -DF_$* $< -c -o $@
