@@ -1,0 +1,10 @@
+<map id="GuContext" name="GuContext">
+<area shape="rect" id="Node000001" title=" " alt="" coords="86,183,168,208"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="185,187,195,195,186,204,169,206,168,201,184,199,190,196,182,191"/>
+<area shape="rect" id="Node000002" href="$structSceGupContext.html" title="Caller&#45;owned recording context." alt="" coords="71,94,183,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,135,130,182,124,182,124,135"/>
+<area shape="rect" id="Node000003" href="$structSceGupState.html" title="Software rendering state local to a single packet." alt="" coords="5,5,105,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,41,119,92,115,95,73,45"/>
+<area shape="rect" id="Node000004" href="$structSceGupObjectStack.html" title="Pending conditional jump locations, indexed by nesting depth." alt="" coords="129,5,269,31"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="181,45,139,95,135,92,177,41"/>
+</map>

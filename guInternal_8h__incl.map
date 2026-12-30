@@ -1,0 +1,20 @@
+<map id="gu/guInternal.h" name="gu/guInternal.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="148,5,254,31"/>
+<area shape="rect" id="Node000002" href="$pspgu_8h.html" title=" " alt="" coords="121,79,188,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,33,173,67,168,64,191,30"/>
+<area shape="rect" id="Node000007" href="$pspgup_8h.html" title=" " alt="" coords="212,79,286,105"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="211,30,235,64,230,67,207,33"/>
+<area shape="rect" id="Node000003" href="$pspgucommon_8h.html" title=" " alt="" coords="96,153,213,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="157,105,157,137,152,137,152,105"/>
+<area shape="rect" id="Node000006" href="$pspge_8h.html" title=" " alt="" coords="5,153,72,178"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="136,107,72,147,69,142,133,103"/>
+<area shape="rect" id="Node000004" href="$psptypes_8h.html" title=" " alt="" coords="113,226,196,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="157,179,157,211,152,211,152,179"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="171,300,234,326"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="165,251,188,285,184,288,160,254"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="60,177,124,216,121,220,57,181"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="235,107,184,145,181,141,232,103"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="249,105,211,286,206,285,244,104"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="287,153,350,178"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="263,103,298,140,294,143,259,107"/>
+</map>

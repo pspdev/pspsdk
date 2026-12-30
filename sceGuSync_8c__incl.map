@@ -1,0 +1,23 @@
+<map id="gu/sceGuSync.c" name="gu/sceGuSync.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="154,5,270,31"/>
+<area shape="rect" id="Node000002" href="$guInternal_8h.html" title=" " alt="" coords="128,79,216,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,33,189,67,184,64,203,30"/>
+<area shape="rect" id="Node000007" href="$pspge_8h.html" title=" " alt="" coords="247,226,313,252"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="218,30,275,211,269,212,213,32"/>
+<area shape="rect" id="Node000003" href="$pspgu_8h.html" title=" " alt="" coords="139,153,205,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="175,105,175,137,170,137,170,105"/>
+<area shape="rect" id="Node000008" href="$pspgup_8h.html" title=" " alt="" coords="33,153,106,178"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="156,107,101,146,98,141,153,103"/>
+<area shape="rect" id="Node000004" href="$pspgucommon_8h.html" title=" " alt="" coords="106,226,222,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="174,179,170,211,165,211,168,178"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="192,177,250,215,248,220,189,181"/>
+<area shape="rect" id="Node000005" href="$psptypes_8h.html" title=" " alt="" coords="123,300,206,326"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="167,252,167,284,162,284,162,252"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="42,374,105,399"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="150,328,102,366,99,362,147,324"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="262,255,198,294,195,289,259,250"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="87,177,138,215,135,219,84,181"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="52,181,29,201,11,227,8,239,11,251,32,310,59,359,55,361,28,313,6,253,3,239,6,225,25,197,49,177"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="20,226,82,252"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="69,179,60,212,55,211,64,178"/>
+</map>

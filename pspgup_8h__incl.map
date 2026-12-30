@@ -1,0 +1,12 @@
+<map id="gu/pspgup.h" name="gu/pspgup.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="114,5,205,31"/>
+<area shape="rect" id="Node000002" href="$pspgucommon_8h.html" title=" " alt="" coords="5,79,122,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,34,93,72,90,68,142,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="80,226,143,252"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="160,32,129,179,121,212,116,211,124,178,155,31"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="196,79,259,105"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="173,29,208,66,204,70,169,33"/>
+<area shape="rect" id="Node000003" href="$psptypes_8h.html" title=" " alt="" coords="31,153,114,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="68,105,72,137,67,138,62,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="82,177,100,211,95,214,77,180"/>
+</map>

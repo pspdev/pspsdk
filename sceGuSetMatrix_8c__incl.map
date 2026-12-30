@@ -1,0 +1,22 @@
+<map id="gu/sceGuSetMatrix.c" name="gu/sceGuSetMatrix.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="130,5,272,31"/>
+<area shape="rect" id="Node000002" href="$guInternal_8h.html" title=" " alt="" coords="157,79,245,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,31,204,63,198,63,198,31"/>
+<area shape="rect" id="Node000003" href="$pspgu_8h.html" title=" " alt="" coords="121,153,188,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,106,173,141,168,138,191,103"/>
+<area shape="rect" id="Node000008" href="$pspgup_8h.html" title=" " alt="" coords="212,153,286,178"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="211,103,235,138,230,141,207,106"/>
+<area shape="rect" id="Node000004" href="$pspgucommon_8h.html" title=" " alt="" coords="96,226,213,252"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="157,179,157,211,152,211,152,179"/>
+<area shape="rect" id="Node000007" href="$pspge_8h.html" title=" " alt="" coords="5,226,72,252"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="136,181,72,220,69,216,133,177"/>
+<area shape="rect" id="Node000005" href="$psptypes_8h.html" title=" " alt="" coords="113,300,196,326"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="157,252,157,284,152,284,152,252"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="171,374,234,399"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="165,324,188,359,184,362,160,327"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="60,250,124,289,121,294,57,255"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="235,181,184,219,181,215,232,177"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="249,179,211,359,206,358,244,178"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="287,226,350,252"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="263,177,298,213,294,217,259,180"/>
+</map>
