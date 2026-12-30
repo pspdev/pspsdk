@@ -2,6 +2,7 @@
 samplesdir = @PSPSDK@/samples
 
 SAMPLES = \
+	audio/atrac \
 	audio/polyphonic \
 	audio/wavegen \
 	controller/basic \
