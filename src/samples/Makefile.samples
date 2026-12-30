@@ -1,4 +1,5 @@
 SAMPLES = \
+	audio/atrac \
 	audio/polyphonic \
 	audio/wavegen \
 	controller/basic \
