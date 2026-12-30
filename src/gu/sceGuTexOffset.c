@@ -15,6 +15,5 @@ void sceGuTexOffset(float u, float v)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandf(TEX_OFFSET_U, u);
-	sendCommandf(TEX_OFFSET_V, v);
+	sceGupTexOffset(&gu_ctx->packet, u, v);
 }

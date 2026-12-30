@@ -48,7 +48,7 @@
 	IMPORT_FUNC	"sceNand_driver",0x8932166A,sceNandWritePagesRawExtra
 #endif
 #ifdef F_sceNand_driver_0015
-	IMPORT_FUNC	"sceNand_driver",0xC478C1DE,sceNand_driver_C478C1DE
+	IMPORT_FUNC	"sceNand_driver",0xC478C1DE,sceNandReadPagesRawAll
 #endif
 #ifdef F_sceNand_driver_0016
 	IMPORT_FUNC	"sceNand_driver",0xBADD5D46,sceNandWritePagesRawAll
@@ -121,7 +121,4 @@
 #endif
 #ifdef F_sceNand_driver_0039
 	IMPORT_FUNC	"sceNand_driver",0x9B2AC433,sceNandTestBlock
-#endif
-#ifdef F_sceNand_driver_0040
-	IMPORT_FUNC	"sceNand_driver",0xC478C1DE,sceNandReadPagesRawAll
 #endif

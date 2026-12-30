@@ -16,16 +16,5 @@ void sceGuBoneMatrix(unsigned int index, const ScePspFMatrix4 *matrix)
 	assert(index < 8 && "Invalid bone matrix index");
 #endif
 
-	unsigned int offset = ((index << 1) + index) << 2; // 3*4 matrix
-	unsigned int i, j;
-	const float *fmatrix = (const float *)matrix;
-
-	sendCommandi(BONE_MATRIX_NUMBER, offset);
-	for (i = 0; i < 4; ++i)
-	{
-		for (j = 0; j < 3; ++j)
-		{
-			sendCommandf(BONE_MATRIX_DATA, fmatrix[j + (i << 2)]);
-		}
-	}
+	sceGupBoneMatrix(&gu_ctx->packet, index, matrix);
 }

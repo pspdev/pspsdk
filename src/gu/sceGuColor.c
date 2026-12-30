@@ -14,5 +14,5 @@ void sceGuColor(unsigned int color)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sceGuMaterial(GU_AMBIENT | GU_DIFFUSE | GU_SPECULAR, color);
+	sceGupColor(&gu_ctx->packet, color);
 }

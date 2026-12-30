@@ -17,9 +17,8 @@ void sceGuDepthBuffer(void *zbp, int zbw)
 	assert(zbw > 64 && zbw <= 1024 && (zbw & 0x3F) == 0 && "Invalid depth buffer width, must be multiple of 64");
 #endif
 
-	sendCommandi(Z_BUF_PTR, ((unsigned int)zbp));
-	sendCommandi(Z_BUF_WIDTH, ((((unsigned int)zbp) & 0xff000000) >> 8) | zbw);
-	
+	sceGupDepthBuffer(&gu_ctx->packet, zbp, zbw);
+
 	gu_draw_buffer.depth_buffer = zbp;
 
 	if (!gu_draw_buffer.depth_width || (gu_draw_buffer.depth_width != zbw))

@@ -19,14 +19,5 @@ void sceGuViewport(int cx, int cy, int width, int height)
 	assert(cy >= 0 && cy <= 4095 && "Invalid viewport Y coordinate");
 #endif
 
-	float sx, sy, tx, ty;
-  	sx = (float)(width)  *  0.5f;
-	sy = (float)(height) * -0.5f;
-	tx = (float)cx;
-	ty = (float)cy;
-	
-	sendCommandf(VIEWPORT_X_SCALE, sx);
-	sendCommandf(VIEWPORT_Y_SCALE, sy);
-	sendCommandf(VIEWPORT_X_CENTER, tx);
-	sendCommandf(VIEWPORT_Y_CENTER, ty);
+	sceGupViewport(&gu_ctx->packet, cx, cy, width, height);
 }

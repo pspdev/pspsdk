@@ -15,5 +15,5 @@ void sceGuTexEnvColor(unsigned int color)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandi(TEX_ENV_COLOR, color);
+	sceGupTexEnvColor(&gu_ctx->packet, color);
 }

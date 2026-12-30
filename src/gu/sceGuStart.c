@@ -8,6 +8,7 @@
 
 #include "guInternal.h"
 
+#include <pspdisplay.h>
 #include <pspge.h>
 #include <pspuser.h>
 
@@ -16,38 +17,48 @@ int sceGuStart(int ctype, void *list)
 #ifdef GU_DEBUG
 	printf("sceGuStart(%d, %p);\n", ctype, list);
 	assert(gu_init && "GU not initialized");
-	assert((ctype == GU_DIRECT || ctype == GU_CALL || ctype == GU_SEND) && "Invalid context type");
+	assert((unsigned int)ctype < GU_CONTEXT_COUNT && "Invalid context type");
 #endif
+
+	if ((unsigned int)ctype >= GU_CONTEXT_COUNT)
+		return SCE_DISPLAY_ERROR_ARGUMENT;
 
 	int intr;
 	GuContext *context = &gu_contexts[ctype];
-	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
+	unsigned int *local_list = pspGupListAlias(list, ctype >= GU_CALL_CACHED);
 
 	intr = sceKernelCpuSuspendIntr();
 
-	// setup display list
-
-	context->list.start = local_list;
-	context->list.current = local_list;
-	context->list.parent_context = gu_curr_context;
-	gu_list = &context->list;
-
-	// store current context
-
-	gu_curr_context = ctype;
-	sceKernelCpuResumeIntr(intr);
+	if (context->active)
+	{
+		sceKernelCpuResumeIntr(intr);
+		return -1;
+	}
+	context->active = 1;
 
 	if (ctype == GU_DIRECT)
 	{
-		int res;
-		res = sceGeListEnQueue(local_list, local_list, gu_settings.ge_callback_id, NULL);
+		// Keep the reservation, but never enqueue with interrupts suspended.
+		sceKernelCpuResumeIntr(intr);
+		int res = sceGeListEnQueue(local_list, local_list, gu_settings.ge_callback_id, NULL);
+		intr = sceKernelCpuSuspendIntr();
 		if (res < 0)
 		{
+			context->active = 0;
+			sceKernelCpuResumeIntr(intr);
 			return res;
 		}
 		ge_list_executed[0] = res;
 		gu_settings.signal_offset = 0;
 	}
+
+	// Recorded lists need only one critical section. Publish a direct
+	// list only after the enqueue succeeds.
+	pspGupStartList(&context->packet, local_list);
+	context->packet.state.draw_format = gu_draw_buffer.pixel_size;
+	context->parent = gu_ctx;
+	gu_ctx = context;
+	sceKernelCpuResumeIntr(intr);
 
 	if (gu_first_start)
 	{
@@ -71,9 +82,8 @@ int sceGuStart(int ctype, void *list)
 
 	if (ctype == GU_DIRECT && gu_draw_buffer.frame_width != 0)
 	{
-		sendCommandi(FRAMEBUF_PIX_FORMAT, ((unsigned int)gu_draw_buffer.pixel_size));
-		sendCommandi(FRAME_BUF_PTR, ((unsigned int)gu_draw_buffer.frame_buffer));
-		sendCommandi(FRAME_BUF_WIDTH, ((((unsigned int)gu_draw_buffer.frame_buffer) & 0xff000000) >> 8) | gu_draw_buffer.frame_width);
+		sceGupDrawBufferList(&context->packet, gu_draw_buffer.pixel_size,
+		                     gu_draw_buffer.frame_buffer, gu_draw_buffer.frame_width);
 	}
 
 	return 0;

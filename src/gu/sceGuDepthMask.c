@@ -16,5 +16,5 @@ void sceGuDepthMask(int mask)
 	assert((mask == 0 || mask == 1) && "Invalid depth mask");
 #endif
 
-	sendCommandi(Z_MASK, mask);
+	sceGupDepthMask(&gu_ctx->packet, mask);
 }

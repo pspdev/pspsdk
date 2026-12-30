@@ -16,5 +16,5 @@ void sceGuDepthFunc(int function)
 	assert(function >= GU_NEVER && function <= GU_GEQUAL && "Invalid depth function");
 #endif
 
-	sendCommandi(Z_TEST, function);
+	sceGupDepthFunc(&gu_ctx->packet, function);
 }

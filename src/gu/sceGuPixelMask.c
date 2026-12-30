@@ -15,6 +15,5 @@ void sceGuPixelMask(unsigned int mask)
 	assert(gu_init && "GU not initialized");
 #endif
 
-	sendCommandi(MASK_COLOR, mask);
-	sendCommandi(MASK_ALPHA, mask >> 24);
+	sceGupPixelMask(&gu_ctx->packet, mask);
 }

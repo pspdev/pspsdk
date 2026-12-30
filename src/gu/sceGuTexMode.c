@@ -20,11 +20,5 @@ void sceGuTexMode(int tpsm, int maxmips, int mc, int swizzle)
 	assert(swizzle >= 0 && swizzle <= 1 && "Invalid texture swizzle");
 #endif
 
-	GuContext *context = &gu_contexts[gu_curr_context];
-	context->texture_mode = tpsm;
-
-	sendCommandi(TEX_MODE, (maxmips << 16) | (mc << 8) | (swizzle));
-	sendCommandi(TEX_FORMAT, tpsm);
-
-	sceGuTexFlush();
+	sceGupTexMode(&gu_ctx->packet, tpsm, maxmips, mc, swizzle);
 }

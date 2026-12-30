@@ -17,14 +17,5 @@ void sceGuMaterial(int mode, int color)
 	assert((mode & ~(GU_AMBIENT | GU_DIFFUSE | GU_SPECULAR)) == 0 && "Invalid material mode flags");
 #endif
 
-	if (mode & GU_AMBIENT) {
-		sendCommandi(AMBIENT_COLOR, color);
-		sendCommandi(AMBIENT_ALPHA, color >> 24);
-	}
-
-	if (mode & GU_DIFFUSE)
-		sendCommandi(MATERIAL_DIFFUSE, color);
-
-	if (mode & GU_SPECULAR)
-		sendCommandi(MATERIAL_SPECULAR, color);
+	sceGupMaterial(&gu_ctx->packet, mode, color);
 }
